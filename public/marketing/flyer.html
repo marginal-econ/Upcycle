@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPCYCLE — CS Academy Print Flyer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #e9eff6;
+      font-family: 'Inter', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+      color: #102a43;
+    }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .toolbar button, .toolbar a {
+      background: #102a43;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .toolbar a.secondary {
+      background: #ffffff;
+      color: #102a43;
+      border: 1px solid #cbd5e1;
+    }
+    .flyer {
+      width: 794px;
+      min-height: 1123px;
+      background: #f7f9fc;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(16, 42, 67, 0.16);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    /* HERO HEADER */
+    .hero {
+      background: linear-gradient(145deg, #102a43 0%, #163a5f 58%, #2864a8 100%);
+      color: #ffffff;
+      padding: 50px 54px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      border: 56px solid rgba(220, 234, 247, 0.08);
+      right: -120px;
+      top: -120px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(71,126,186,0.35), transparent 70%);
+      left: -60px;
+      bottom: -80px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 30px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo span {
+      font-family: 'Manrope', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(220, 234, 247, 0.35);
+      color: #dceaf7;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .headline {
+      font-family: 'Manrope', sans-serif;
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+    .headline span {
+      color: #dceaf7;
+    }
+    .tagline {
+      margin-top: 16px;
+      font-size: 20px;
+      font-weight: 500;
+      color: rgba(220, 234, 247, 0.92);
+      position: relative;
+      z-index: 2;
+    }
+    .subcopy {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 620px;
+      position: relative;
+      z-index: 2;
+    }
+    /* LOCATION BANNER */
+    .location-strip {
+      background: #dceaf7;
+      border-bottom: 2px solid #c3d9ee;
+      padding: 20px 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .loc-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .loc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #102a43;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .loc-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #2864a8;
+    }
+    .loc-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #102a43;
+      margin-top: 1px;
+    }
+    .loc-hours {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      color: #163a5f;
+    }
+    .loc-hours span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #477eba;
+      margin-top: 2px;
+    }
+    /* BODY */
+    .body {
+      padding: 36px 54px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2864a8;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #102a43;
+      margin-bottom: 14px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: #ffffff;
+      border: 1px solid #d5e3f0;
+      color: #163a5f;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .benefit-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .benefit-card .num {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #2864a8;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .benefit-card h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #102a43;
+      margin-bottom: 6px;
+    }
+    .benefit-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #5b6b80;
+    }
+    .how-strip {
+      background: #f1f6fb;
+      border: 1px solid #dceaf7;
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .how-step strong {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      color: #102a43;
+      margin-bottom: 4px;
+    }
+    .how-step span {
+      font-size: 12px;
+      color: #5b6b80;
+      line-height: 1.45;
+    }
+    /* FOOTER CTA */
+    .footer-cta {
+      background: #102a43;
+      color: #ffffff;
+      padding: 28px 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .cta-text .cta-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+    .cta-text h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .cta-text .url {
+      font-size: 14px;
+      font-weight: 600;
+      color: #dceaf7;
+      margin-top: 6px;
+      letter-spacing: 0.01em;
+    }
+    .cta-text .team-line {
+      font-size: 11.5px;
+      color: rgba(220, 234, 247, 0.72);
+      margin-top: 8px;
+    }
+    .qr-box {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .qr-box img {
+      display: block;
+      width: 96px;
+      height: 96px;
+    }
+    .qr-box span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #102a43;
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .flyer { box-shadow: none; border-radius: 0; width: 100%; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">Print / Save Flyer as PDF</button>
+    <a class="secondary" href="/marketing/instagram-post.html">Open Separate Instagram Post →</a>
+  </div>
+
+  <div class="flyer">
+    <div class="hero">
+      <div class="brand-row">
+        <div class="logo">
+          <svg width="42" height="42" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="9" fill="#FFFFFF"/>
+            <path d="M10.5 10.5V19C10.5 23.1421 13.8579 26.5 18 26.5C22.1421 26.5 25.5 23.1421 25.5 19V15.5" stroke="#102A43" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M22.2 10.5H25.5V13.8" stroke="#2864A8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.7 10.5V18.4C14.7 20.4435 16.3565 22.1 18.4 22.1C20.4435 22.1 22.1 20.4435 22.1 18.4" stroke="#2864A8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18" cy="10.5" r="1.7" fill="#102A43"/>
+          </svg>
+          <span>UPCYCLE</span>
+        </div>
+        <div class="pill">CS Academy • Now Live</div>
+      </div>
+
+      <h1 class="headline">CS Academy’s<br/><span>Thrift Store</span> is Open.</h1>
+      <p class="tagline">Good Things Deserve Another Life.</p>
+      <p class="subcopy">
+        UPCYCLE is CS Academy’s own recommerce marketplace — a smarter, safer way for students
+        to discover pre-loved essentials, resell items they no longer use, and shop with real
+        physical verification.
+      </p>
+    </div>
+
+    <div class="location-strip">
+      <div class="loc-main">
+        <div class="loc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="loc-label">Visit the Thrift Room at CS Academy</div>
+          <div class="loc-title">AS 1 · IGCSE High School Block · Third Floor</div>
+        </div>
+      </div>
+      <div class="loc-hours">
+        Mon – Fri
+        <span>12:30 PM – 4:30 PM</span>
+      </div>
+    </div>
+
+    <div class="body">
+      <div>
+        <div class="section-eyebrow">What You Can Buy &amp; Sell</div>
+        <div class="section-title">Almost Anything Worth Keeping</div>
+        <div class="chips">
+          <span class="chip">Headphones &amp; Tech</span>
+          <span class="chip">Books &amp; Novels</span>
+          <span class="chip">Jackets &amp; Fashion</span>
+          <span class="chip">Sneakers &amp; Bags</span>
+          <span class="chip">Desk Lamps &amp; Decor</span>
+          <span class="chip">Sports Gear</span>
+          <span class="chip">Music &amp; Ukuleles</span>
+          <span class="chip">Cameras &amp; Accessories</span>
+          <span class="chip">Art Supplies</span>
+          <span class="chip">Board Games &amp; Collectibles</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-eyebrow">Why Students Love UPCYCLE</div>
+        <div class="section-title">Built for Trust, Value &amp; Sustainability</div>
+        <div class="benefits">
+          <div class="benefit-card">
+            <div class="num">Benefit 01</div>
+            <h3>Save Money</h3>
+            <p>Score great quality pre-loved gear, fashion, tech, and books at student-friendly prices.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="num">Benefit 02</div>
+            <h3>Earn From Unused Items</h3>
+            <p>Turn items collecting dust at home into real cash with transparent pricing and earnings tracking.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="num">Benefit 03</div>
+            <h3>Physically Verified</h3>
+            <p>Every item is deposited at AS 1, checked in person, and QR-tagged — no scams or fake listings.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="num">Benefit 04</div>
+            <h3>Good for the Planet</h3>
+            <p>Extend product lifespans, cut campus waste, and directly support UN SDGs 12 &amp; 13.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-strip">
+        <div class="how-step">
+          <strong>1. List or Browse Online</strong>
+          <span>Upload real photos &amp; price online, or explore live verified finds.</span>
+        </div>
+        <div class="how-step">
+          <strong>2. Inspect at AS 1</strong>
+          <span>Drop off items for verification or reserve a find for 48 hours.</span>
+        </div>
+        <div class="how-step">
+          <strong>3. Buy Online or In Person</strong>
+          <span>Pick your payment option and take home something worth keeping.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-cta">
+      <div class="cta-text">
+        <div class="cta-kicker">Start Discovering &amp; Reselling Today</div>
+        <h2>Drop by AS 1 or Scan to Browse</h2>
+        <div class="url">upcycle.marginal-econ.workers.dev</div>
+        <div class="team-line">
+          Founded by Saikrish Karthikeyan (Sole Founder &amp; CEO) · Managed by Athithya A (Manager &amp; CMO)
+        </div>
+      </div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=102a43&bgcolor=ffffff&data=https://upcycle.marginal-econ.workers.dev" alt="Scan to open UPCYCLE" />
+        <span>Scan Me</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
