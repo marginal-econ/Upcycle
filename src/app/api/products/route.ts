@@ -112,8 +112,12 @@ export async function POST(req: NextRequest) {
 
   const parsed = createListingSchema.safeParse(body);
   if (!parsed.success) {
+    const firstIssue = parsed.error.issues[0];
+    const friendly = firstIssue
+      ? `${firstIssue.path.join(".") || "Listing"}: ${firstIssue.message}`
+      : "Validation failed";
     return NextResponse.json(
-      { error: "Validation failed", details: parsed.error.flatten() },
+      { error: friendly, details: parsed.error.flatten() },
       { status: 422 }
     );
   }

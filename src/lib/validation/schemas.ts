@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Accepts standard 8-4-4-4-12 UUIDs including seeded IDs (Zod v4 .uuid() rejects version 0)
+const uuidLike = (msg = "Invalid ID") =>
+  z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, msg);
+
 export const loginSchema = z.object({
   email: z.string().email("Enter a valid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
@@ -18,8 +22,8 @@ export const registerSchema = z.object({
 
 export const createListingSchema = z.object({
   title: z.string().trim().min(3, "Title must be at least 3 characters").max(140),
-  category_id: z.string().uuid("Select a valid category"),
-  subcategory_id: z.string().uuid().optional().nullable(),
+  category_id: uuidLike("Select a valid category"),
+  subcategory_id: uuidLike("Select a valid subcategory").optional().nullable(),
   brand: z.string().trim().max(80).optional().default(""),
   model: z.string().trim().max(80).optional().default(""),
   description: z.string().trim().min(10, "Please provide a clear description (at least 10 characters)").max(3000),
@@ -50,7 +54,7 @@ export const createListingSchema = z.object({
   attributes: z
     .array(
       z.object({
-        attribute_id: z.string().uuid().optional().nullable(),
+        attribute_id: uuidLike("Invalid attribute").optional().nullable(),
         attribute_name: z.string().min(1),
         attribute_value: z.string().min(1),
       })
@@ -71,7 +75,7 @@ export const categorySchema = z.object({
 
 export const commissionRuleSchema = z.object({
   name: z.string().trim().min(2).max(100),
-  category_id: z.string().uuid().nullable().optional(),
+  category_id: uuidLike("Select a valid category").nullable().optional(),
   rate_percent: z.number().min(0).max(50),
   minimum_fee: z.number().min(0).max(5000).optional().default(0),
   is_global_default: z.boolean().optional().default(false),
@@ -80,17 +84,17 @@ export const commissionRuleSchema = z.object({
 });
 
 export const posSaleSchema = z.object({
-  product_id: z.string().uuid(),
-  buyer_id: z.string().uuid().optional().nullable(),
-  reservation_id: z.string().uuid().optional().nullable(),
+  product_id: uuidLike("Invalid product"),
+  buyer_id: uuidLike("Invalid buyer").optional().nullable(),
+  reservation_id: uuidLike("Invalid reservation").optional().nullable(),
   payment_method: z.enum(["cash", "upi_pos", "card_pos"]),
   amount_received: z.number().positive(),
   notes: z.string().max(500).optional().default(""),
 });
 
 export const disputeSchema = z.object({
-  order_id: z.string().uuid().optional().nullable(),
-  product_id: z.string().uuid().optional().nullable(),
+  order_id: uuidLike("Invalid order").optional().nullable(),
+  product_id: uuidLike("Invalid product").optional().nullable(),
   reason: z.enum([
     "product_mismatch",
     "undisclosed_defects",
