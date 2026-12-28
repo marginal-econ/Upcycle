@@ -291,9 +291,33 @@
     }
 
     @media print {
-      body { background: #ffffff; padding: 0; }
-      .toolbar { display: none; }
-      .flyer { box-shadow: none; border-radius: 0; border: none; width: 100%; min-height: 100vh; }
+      @page { size: A4 portrait; margin: 0; }
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        background: #f8fafd;
+        padding: 0;
+        margin: 0;
+        overflow: hidden;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none !important; }
+      .flyer {
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        padding: 34px 40px 28px;
+        justify-content: space-between;
+      }
+      .hero-block { padding: 18px 0 14px; }
+      .banner { padding: 14px 20px; margin: 6px 0 14px; }
+      .grid-4 { gap: 12px 24px; margin-bottom: 14px; }
+      .rack { padding: 12px 0; }
+      .footer { padding-top: 14px; }
     }
   </style>
 </head>
