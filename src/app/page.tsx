@@ -37,7 +37,7 @@ export default async function HomePage() {
         <section className="mx-auto max-w-7xl sm:px-6 sm:pt-5 lg:px-8">
           <div className="grid items-center gap-6 overflow-hidden bg-navy px-5 py-8 text-white sm:rounded-2xl sm:px-10 lg:grid-cols-[1fr_1.35fr] lg:py-10">
             <div className="rise">
-              <h1 className="text-3xl leading-tight font-bold sm:text-4xl">School stuff, second-hand</h1>
+              <h1 className="text-3xl leading-tight font-bold sm:text-4xl">Your stuff deserves a second chapter.</h1>
               <p className="mt-3 max-w-sm text-on-navy">
                 Textbooks, sports gear, calculators and more from students here. We check each item in person and give it our own rating.
               </p>

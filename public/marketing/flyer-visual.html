@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPCYCLE — Visual Campus Flyer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #e6ecf3;
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      color: #102a43;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      gap: 18px;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .toolbar a, .toolbar button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #102a43;
+      background: #102a43;
+      color: #ffffff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .toolbar a.secondary { background: #ffffff; color: #102a43; }
+
+    .flyer {
+      width: 210mm;
+      height: 297mm;
+      background: #f5f9ff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 34px 38px 30px;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(11, 46, 102, 0.18);
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #102a43;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .pill {
+      background: #0b2e66;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* Big Headline */
+    .headline {
+      text-align: center;
+      padding: 20px 0 14px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #2864a8;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 46px;
+      line-height: 1.03;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0b2e66;
+    }
+    h1 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 52px;
+      color: #2864a8;
+    }
+
+    /* 2x2 High-Impact Photo Collage */
+    .photos {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      grid-template-rows: 175px 155px;
+      gap: 14px;
+      margin: 6px 0 16px;
+    }
+    .photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(11, 46, 102, 0.14);
+      background: #dceaf7;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo .tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: #0b2e66;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Visual 3-Step Flow */
+    .steps-bar {
+      background: #0b2e66;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .step-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #1a4a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8cc2ff;
+    }
+    .step strong {
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .step span {
+      font-size: 11.5px;
+      color: #c8def7;
+    }
+    .arrow {
+      font-size: 20px;
+      font-weight: 700;
+      color: #8cc2ff;
+    }
+
+    /* Visual Category Pills */
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 16px 0 14px;
+    }
+    .cat {
+      background: #ffffff;
+      border: 1.5px solid #d5e2ef;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #102a43;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .cat svg { width: 16px; height: 16px; stroke: #2864a8; flex-shrink: 0; }
+    .cat.highlight {
+      background: #dceaf7;
+      border-color: #2864a8;
+      color: #0b2e66;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: #ffffff;
+      border: 1.5px solid #d5e2ef;
+      border-radius: 20px;
+      padding: 16px 20px;
+    }
+    .founder-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .founder-mini img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid #dceaf7;
+    }
+    .founder-mini .name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b2e66;
+    }
+    .founder-mini .role {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #2864a8;
+    }
+    .cta-url {
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b2e66;
+    }
+    .cta-meta {
+      font-size: 11.5px;
+      color: #486581;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .qr-box {
+      background: #f5f9ff;
+      border: 1.5px solid #d5e2ef;
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .qr-box img { width: 96px; height: 96px; display: block; }
+    .qr-box span {
+      display: block;
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0b2e66;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        padding: 0;
+        margin: 0;
+        background: #f5f9ff;
+        overflow: hidden;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none !important; }
+      .flyer {
+        border-radius: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="secondary" href="/marketing">← All Assets</a>
+    <a class="secondary" href="/marketing/flyer">Text Flyer</a>
+    <a class="secondary" href="/marketing/story-poster">Story / WhatsApp</a>
+    <button onclick="window.print()">Save PDF</button>
+  </div>
+
+  <div class="flyer">
+    <div class="top">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="9" fill="#0B2E66"/>
+          <path d="M10.5 10.5V19C10.5 23.1421 13.8579 26.5 18 26.5C22.1421 26.5 25.5 23.1421 25.5 19V15.5" stroke="#DCEAF7" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M22.2 10.5H25.5V13.8" stroke="#8CC2FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14.7 10.5V18.4C14.7 20.4435 16.3565 22.1 18.4 22.1C20.4435 22.1 22.1 20.4435 22.1 18.4" stroke="#8CC2FF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="18" cy="10.5" r="1.7" fill="#FFFFFF"/>
+        </svg>
+        <span>UPCYCLE</span>
+      </div>
+      <div class="pill">CS Academy · Jan 4</div>
+    </div>
+
+    <div class="headline">
+      <div class="kicker">Good Things Deserve Another Life</div>
+      <h1>Your stuff deserves<br/>a <em>second</em> chapter.</h1>
+    </div>
+
+    <div class="photos">
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80" alt="Books and textbooks" />
+        <span class="tag">Textbooks &amp; Novels</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=700&q=80" alt="Stationery" />
+        <span class="tag">Stationery &amp; Art</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80" alt="School bag" />
+        <span class="tag">Bags &amp; Uniforms</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Gadgets" />
+        <span class="tag">Gadgets &amp; Gear</span>
+      </div>
+    </div>
+
+    <div class="steps-bar">
+      <div class="step">
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <strong>1. List</strong>
+        <span>Keep 100% of price</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 9-8 10-4.5-1-8-5-8-10V7l8-4z"/></svg>
+        </div>
+        <strong>2. We Check</strong>
+        <span>Anonymous sellers</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <strong>3. Pick Up</strong>
+        <span>Cash / UPI on breaks</span>
+      </div>
+    </div>
+
+    <div class="cats-grid">
+      <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Books</div>
+      <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>Calculators</div>
+      <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>Sports</div>
+      <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>Gadgets</div>
+      <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Uniforms</div>
+      <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</div>
+      <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg>Games</div>
+      <div class="cat highlight"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Any Legal Item</div>
+    </div>
+
+    <div class="footer">
+      <div>
+        <div class="founder-mini">
+          <img src="/team/saikrish.jpg" alt="Saikrish Karthikeyan" />
+          <div>
+            <div class="name">Saikrish Karthikeyan</div>
+            <div class="role">Sole Founder &amp; CEO · UPCYCLE</div>
+          </div>
+        </div>
+        <div class="cta-url">upcycle.marginal-econ.workers.dev</div>
+        <div class="cta-meta">Breaks only: 10:10–10:30 AM &amp; 1:10–1:50 PM (Mon–Fri) · Flyer: Jan 1 · Launch: Jan 4</div>
+      </div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=0b2e66&bgcolor=f5f9ff&data=https://upcycle.marginal-econ.workers.dev" alt="Scan to open UPCYCLE" />
+        <span>Scan Me</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
