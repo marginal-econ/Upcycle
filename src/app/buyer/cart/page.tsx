@@ -102,9 +102,12 @@ export default function CartPage() {
                 <span className="text-ink-muted">Total (incl. fees)</span>
                 <span className="tabular-nums text-lg font-bold text-heading">{formatCurrency(total)}</span>
               </div>
-              <Button variant="primary" size="lg" className="mt-5 w-full" isLoading={checkingOut} onClick={handleCheckout}>
+              <div className="mt-5 rounded-xl border border-warning/25 bg-warning-bg p-3 text-xs text-warning">
+                <strong>Online payment under maintenance:</strong> Razorpay is temporarily unavailable. Open each item to reserve and pay in person during breaks (items ≤ ₹6,000).
+              </div>
+              <Button variant="secondary" size="lg" className="mt-3 w-full" disabled>
                 <CreditCard className="h-4 w-4" />
-                Check out (test mode)
+                Razorpay under maintenance
               </Button>
               <p className="mt-3 text-center text-[11px] text-ink-muted">
                 We check price and availability again before your order is placed.

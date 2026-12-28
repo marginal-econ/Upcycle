@@ -62,7 +62,7 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col justify-between gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row">
           <p>© {new Date().getFullYear()} UPCYCLE</p>
-          <p>Online payments are in test mode. No real money is charged.</p>
+          <p>Online payments (Razorpay) are under maintenance. In-person sales are open during breaks.</p>
         </div>
       </div>
     </footer>

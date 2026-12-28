@@ -16,6 +16,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "product_id and idempotency_key are required." }, { status: 400 });
   }
 
+  // Online payments (Razorpay) are under maintenance until live credentials are enabled
+  if (process.env.NEXT_PUBLIC_PAYMENT_LIVE_ENABLED !== "true") {
+    return NextResponse.json(
+      { error: "Online payments (Razorpay) are currently under maintenance. Please reserve and pay in person." },
+      { status: 503 }
+    );
+  }
+
   // Server checks product availability and calculates price authoritatively
   const { data: product, error: prodErr } = await supabase
     .from("upscycle_products")

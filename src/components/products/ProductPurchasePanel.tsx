@@ -112,15 +112,14 @@ export function ProductPurchasePanel({
 
       {isAvailable ? (
         <div className="mt-5 space-y-2.5">
-          <Button size="lg" className="w-full" isLoading={busy === "online"} disabled={busy !== null} onClick={handleBuyOnline}>
-            Buy now (test mode)
-          </Button>
-          {isOnlineOnly ? (
-            <div className="rounded-xl border border-warning/25 bg-warning-bg p-3 text-xs text-warning">
-              <strong>Online payment compulsory:</strong> Orders above ₹6,000 cannot be reserved for in-person payment.
-            </div>
-          ) : (
-            <Button variant="secondary" size="lg" className="w-full text-accent" isLoading={busy === "reserve"} disabled={busy !== null} onClick={handleReserveInPerson}>
+          <div className="rounded-xl border border-warning/25 bg-warning-bg p-3 text-xs text-warning">
+            <strong>Online payment under maintenance:</strong> Razorpay is temporarily unavailable.{" "}
+            {isOnlineOnly
+              ? "Orders above ₹6,000 require online payment — please check back once Razorpay is live."
+              : "Please reserve below and pay in person (cash or UPI) during breaks."}
+          </div>
+          {!isOnlineOnly && (
+            <Button variant="primary" size="lg" className="w-full" isLoading={busy === "reserve"} disabled={busy !== null} onClick={handleReserveInPerson}>
               Reserve and pay in person
             </Button>
           )}
