@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { UploadCloud, X, CheckCircle2, ArrowLeft, ArrowRight, Star, ShieldCheck } from "lucide-react";
@@ -8,7 +9,7 @@ import { DashboardShell } from "@/components/layout/DashboardShell";
 import { SELLER_NAV } from "@/components/layout/nav";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import {
   CONDITION_LABELS,
   DEFECT_OPTIONS,
@@ -33,7 +34,7 @@ interface UploadedImage {
 
 export default function NewListingPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [categories, setCategories] = useState<Category[]>([]);
   const [rules, setRules] = useState<CommissionRule[]>([]);
@@ -224,6 +225,23 @@ export default function NewListingPage() {
   return (
     <DashboardShell title="Selling" subtitle="Universal Listing Wizard" items={SELLER_NAV}>
       <h1 className="page-title mb-5">Sell an item</h1>
+      {!authLoading && !user ? (
+        <div className="rounded-xl border border-line bg-surface p-8 text-center">
+          <h2 className="text-lg font-semibold text-heading">Sign in to list an item</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+            Create an account or sign in to upload photos, set your price, and track verification. Your name is never shown to buyers.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Link href="/login?next=/seller/listings/new" className={buttonClass("primary", "md")}>
+              Sign in
+            </Link>
+            <Link href="/register" className={buttonClass("outline", "md")}>
+              Create account
+            </Link>
+          </div>
+        </div>
+      ) : (
+      <>
       <ol className="mb-5 grid grid-cols-5 gap-1.5 sm:gap-2">
         {STEPS.map((label, idx) => (
           <li key={label}>
@@ -550,6 +568,8 @@ export default function NewListingPage() {
           )}
         </div>
       </div>
+      </>
+      )}
     </DashboardShell>
   );
 }
