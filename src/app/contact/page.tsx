@@ -18,7 +18,7 @@ export default function ContactPage() {
           <div className="rounded-xl border border-line bg-surface p-5">
             <Clock className="mb-3 h-5 w-5 text-accent" />
             <h2 className="text-sm font-semibold text-heading">Open Hours</h2>
-            <p className="mt-1 text-sm text-ink-muted">Mon–Fri, 12:30 PM – 4:30 PM</p>
+            <p className="mt-1 text-sm text-ink-muted">Mon–Fri, 9:00 AM – 2:30 PM</p>
           </div>
           <div className="rounded-xl border border-line bg-surface p-5">
             <ShieldCheck className="mb-3 h-5 w-5 text-accent" />

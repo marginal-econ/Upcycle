@@ -40,7 +40,7 @@ function DepositContent() {
         <div className="rounded-xl border border-line bg-surface p-5">
           <Clock className="mb-3 h-5 w-5 text-accent" />
           <h2 className="text-sm font-semibold text-heading">Intake hours</h2>
-          <p className="mt-1 text-sm text-ink-muted">Monday to Friday, 12:30 PM – 4:30 PM.</p>
+          <p className="mt-1 text-sm text-ink-muted">Monday to Friday, 9:00 AM – 2:30 PM.</p>
         </div>
         <div className="rounded-xl border border-line bg-surface p-5">
           <QrCode className="mb-3 h-5 w-5 text-accent" />

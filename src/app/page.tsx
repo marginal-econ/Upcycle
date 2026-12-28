@@ -116,7 +116,7 @@ export default async function HomePage() {
             <Link href="/seller/listings/new" className={buttonClass("primary", "lg")}>Sell it here</Link>
           </div>
           <p className="mt-6 text-sm text-ink-muted">
-            Thrift room: AS 1, IGCSE High School Block, Third Floor. Open Monday to Friday, 12:30 PM to 4:30 PM.{" "}
+            Thrift room: AS 1, IGCSE High School Block, Third Floor. Open Monday to Friday, 9:00 AM to 2:30 PM.{" "}
             <Link href="/contact" className="text-accent underline">Plan a visit</Link>
           </p>
         </section>
