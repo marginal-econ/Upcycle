@@ -53,8 +53,8 @@ begin
   if not found then
     raise exception 'Item not found.';
   end if;
-  if v_product.seller_id = v_uid then
-    raise exception 'You can''t rate your own item. Ask another team member to check it.';
+  if v_product.seller_id = v_uid and not public.upscycle_has_role('super_admin') then
+    raise exception 'You can''t rate your own item. Ask an admin to check it.';
   end if;
   if v_product.status not in ('awaiting_deposit', 'received', 'awaiting_verification', 'under_verification', 'available', 'rejected') then
     raise exception 'This item is % and can''t be rated right now.', replace(v_product.status, '_', ' ');

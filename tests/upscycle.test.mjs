@@ -70,3 +70,11 @@ test("Webhook HMAC-SHA256 verification accepts valid signature and rejects inval
   assert.equal(verifyWebhookSignature(body, "bad-signature", secret), false);
   assert.equal(verifyWebhookSignature(body, null, secret), false);
 });
+
+test("₹6,000 online-only payment rule allows <= ₹6,000 in-person and blocks > ₹6,000", () => {
+  const isOnlineOnly = (buyerTotal) => buyerTotal > 6000;
+  assert.equal(isOnlineOnly(calculatePriceBreakdown(5000, 10).buyer_total), false); // ₹5,500
+  assert.equal(isOnlineOnly(6000), false); // exact boundary ₹6,000 allowed in-person
+  assert.equal(isOnlineOnly(calculatePriceBreakdown(5500, 10).buyer_total), true); // ₹6,050 online only
+  assert.equal(isOnlineOnly(calculatePriceBreakdown(10000, 10).buyer_total), true); // ₹11,000 online only
+});

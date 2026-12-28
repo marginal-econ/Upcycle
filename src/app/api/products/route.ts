@@ -53,8 +53,17 @@ export async function GET(req: NextRequest) {
 
   if (condition) query = query.eq("condition_declared", condition);
   if (search) {
-    const clean = search.replace(/[,()]/g, "").trim();
-    if (clean) query = query.or(`title.ilike.%${clean}%,description.ilike.%${clean}%,brand.ilike.%${clean}%`);
+    const tokens = search
+      .replace(/[,()%_]/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter((t) => t.length >= 2)
+      .slice(0, 5);
+    for (const t of tokens) {
+      query = query.or(
+        `title.ilike.%${t}%,description.ilike.%${t}%,brand.ilike.%${t}%,model.ilike.%${t}%,listing_code.ilike.%${t}%`
+      );
+    }
   }
 
   switch (sort) {

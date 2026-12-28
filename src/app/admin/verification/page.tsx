@@ -29,7 +29,7 @@ const CHECKS = [
 type Outcome = "approve" | "reject" | "hold";
 
 export default function AdminVerificationPage() {
-  const { user, canVerify, loading: authLoading } = useAuth();
+  const { user, canVerify, roles, loading: authLoading } = useAuth();
   const [items, setItems] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<"todo" | "done">("todo");
@@ -141,7 +141,7 @@ export default function AdminVerificationPage() {
               <RatingForm
                 key={selected.id}
                 product={selected}
-                isOwnItem={selected.seller_id === user?.id}
+                isOwnItem={selected.seller_id === user?.id && !roles.includes("super_admin")}
                 onBack={() => setSelectedId(null)}
                 onSaved={() => {
                   setSelectedId(null);

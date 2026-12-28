@@ -90,9 +90,16 @@ export async function getMarketplaceProducts(params?: {
       query = query.in("verification_status", ["approved", "approved_with_corrections"]);
     }
     if (params?.search) {
-      const s = params.search.replace(/[,()]/g, "").trim();
-      if (s) {
-        query = query.or(`title.ilike.%${s}%,description.ilike.%${s}%,brand.ilike.%${s}%,model.ilike.%${s}%`);
+      const tokens = params.search
+        .replace(/[,()%_]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter((t) => t.length >= 2)
+        .slice(0, 5);
+      for (const t of tokens) {
+        query = query.or(
+          `title.ilike.%${t}%,description.ilike.%${t}%,brand.ilike.%${t}%,model.ilike.%${t}%,listing_code.ilike.%${t}%`
+        );
       }
     }
 

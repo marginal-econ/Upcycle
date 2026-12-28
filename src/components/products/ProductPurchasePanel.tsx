@@ -30,6 +30,7 @@ export function ProductPurchasePanel({
     "";
 
   const isAvailable = product.status === "available";
+  const isOnlineOnly = pricing.buyer_total > 6000;
   const wishlisted = isWishlisted(product.id);
   const inCart = isInCart(product.id);
 
@@ -114,9 +115,15 @@ export function ProductPurchasePanel({
           <Button size="lg" className="w-full" isLoading={busy === "online"} disabled={busy !== null} onClick={handleBuyOnline}>
             Buy now (test mode)
           </Button>
-          <Button variant="secondary" size="lg" className="w-full text-accent" isLoading={busy === "reserve"} disabled={busy !== null} onClick={handleReserveInPerson}>
-            Reserve and pay in person
-          </Button>
+          {isOnlineOnly ? (
+            <div className="rounded-xl border border-warning/25 bg-warning-bg p-3 text-xs text-warning">
+              <strong>Online payment compulsory:</strong> Orders above ₹6,000 cannot be reserved for in-person payment.
+            </div>
+          ) : (
+            <Button variant="secondary" size="lg" className="w-full text-accent" isLoading={busy === "reserve"} disabled={busy !== null} onClick={handleReserveInPerson}>
+              Reserve and pay in person
+            </Button>
+          )}
           <Button variant="outline" size="lg" className="w-full" onClick={handleAddToCart} disabled={inCart}>
             {inCart ? "In your cart" : "Add to cart"}
           </Button>
