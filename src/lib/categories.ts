@@ -9,7 +9,7 @@ export const HEADER_CATEGORIES = [
   { slug: "art-lab", name: "Art & lab", icon: "FlaskConical" },
   { slug: "novels", name: "Novels", icon: "BookMarked" },
   { slug: "music", name: "Music", icon: "Music" },
-  { slug: "cycles", name: "Cycles", icon: "Bike" },
   { slug: "games", name: "Games", icon: "Dices" },
   { slug: "desk-room", name: "Desk & room", icon: "LampDesk" },
+  { slug: "other", name: "Other", icon: "Package" },
 ];
