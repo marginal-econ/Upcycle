@@ -505,7 +505,7 @@ export default function NewListingPage() {
             </label>
             <label className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] p-4 text-sm text-[#263746]">
               <input type="checkbox" checked={depositConfirmed} onChange={(e) => setDepositConfirmed(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#2864A8]" />
-              <span>I confirm that I will physically deposit this item at the thrift room (AS 1, IGCSE High School Block, Third Floor) for inspection and QR tagging before it goes live.</span>
+              <span>I confirm that I will physically deposit this item at the CS Academy thrift store (exact room announced soon) for inspection and QR tagging before it goes live.</span>
             </label>
           </div>
         )}

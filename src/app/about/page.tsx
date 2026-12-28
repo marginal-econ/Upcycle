@@ -18,29 +18,29 @@ import { FadeIn, HeroEntrance, StaggerGrid, StaggerItem } from "@/components/mot
 export const metadata = {
   title: "About UPCYCLE",
   description:
-    "Meet Saikrish Karthikeyan (Sole Founder, Creator & CEO) and Athithya A (Manager & CMO), the team building UPCYCLE — a physically verified community recommerce marketplace.",
+    "Meet Saikrish Karthikeyan (Co-Founder & CEO) and Athithya A (Co-Founder, Manager & CMO), the team building UPCYCLE — a physically verified community recommerce marketplace.",
 };
 
 const TEAM = [
   {
     name: "Saikrish Karthikeyan",
     initials: "SK",
-    role: "Sole Founder, Creator & CEO",
-    focus: "Conceived UPCYCLE · Chief Executive Officer, Product Vision & Full-Stack Architecture",
-    bio: "Sole Founder & CEO of UPCYCLE. Conceived and engineered the platform to replace unreliable anonymous classifieds with a calm, trustworthy, physically verified community marketplace — overseeing product vision, database architecture, commission engine, verification workflow, and physical POS operations.",
+    role: "Co-Founder & CEO",
+    focus: "Product Vision, Chief Executive Officer & Full-Stack Architecture",
+    bio: "Co-Founder & CEO of UPCYCLE. Engineered the platform to replace unreliable anonymous classifieds with a calm, trustworthy, physically verified community marketplace — overseeing product vision, database architecture, commission engine, verification workflow, and physical POS operations.",
     image: "/team/saikrish.jpg",
     linkedin: "https://www.linkedin.com/in/saikrish-karthikeyan-074453400/",
-    badge: "Sole Founder & CEO",
+    badge: "Co-Founder & CEO",
   },
   {
     name: "Athithya A",
     initials: "AA",
-    role: "Manager & Chief Marketing Officer (CMO)",
+    role: "Co-Founder, Manager & CMO",
     focus: "Thrift-Room Operations Management, Marketing & Community Expansion",
-    bio: "Leads day-to-day thrift-room management, seller onboarding, brand growth, and community outreach. Ensures every campus drop-off, promotional campaign, and buyer experience reflects UPCYCLE's standards of trust and accessibility.",
+    bio: "Co-Founder, Manager & Chief Marketing Officer of UPCYCLE. Leads day-to-day operations, seller onboarding, brand growth, and community outreach across CS Academy.",
     image: "/team/athithya.jpg",
     linkedin: null,
-    badge: "Leadership",
+    badge: "Co-Founder & CMO",
   },
 ];
 
@@ -90,11 +90,11 @@ export default function AboutPage() {
             </h1>
             </HeroEntrance>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#DCEAF7]/90 sm:text-lg">
-              UPCYCLE is a private community recommerce marketplace founded solely by{" "}
-              <strong className="text-white">Saikrish Karthikeyan</strong> and managed alongside{" "}
-              <strong className="text-white">Athithya A</strong> (Manager &amp; CMO). We pair a
-              modern online marketplace with a physically verified thrift room so pre-loved goods
-              can move safely, transparently, and sustainably.
+              UPCYCLE is a private community recommerce marketplace at CS Academy co-founded by{" "}
+              <strong className="text-white">Saikrish Karthikeyan</strong> (Co-Founder &amp; CEO)
+              and <strong className="text-white">Athithya A</strong> (Co-Founder, Manager &amp;
+              CMO). We pair a modern online marketplace with a physically verified thrift store so
+              pre-loved goods can move safely, transparently, and sustainably.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/impact">
@@ -122,8 +122,8 @@ export default function AboutPage() {
               Meet the Team Behind UPCYCLE
             </h2>
             <p className="mt-2 text-sm text-[#728096]">
-              Conceived, architected, and built by a sole founder with dedicated operations and
-              marketing leadership.
+              Built and led by two co-founders committed to trust, sustainability, and student
+              entrepreneurship.
             </p>
           </div>
 

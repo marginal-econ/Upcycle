@@ -11,7 +11,7 @@ export const metadata = {
 const SECTIONS = [
   {
     title: "1. Who We Are",
-    body: "UPCYCLE is a private community recommerce marketplace founded by Saikrish Karthikeyan (Sole Founder & CEO) and managed with Athithya A (Manager & CMO). We operate with strict privacy-by-design safeguards suited for school and youth-accessible communities.",
+    body: "UPCYCLE is a private community recommerce marketplace co-founded by Saikrish Karthikeyan (Co-Founder & CEO) and Athithya A (Co-Founder, Manager & CMO). We operate with strict privacy-by-design safeguards suited for school and youth-accessible communities.",
   },
   {
     title: "2. Information We Collect",

@@ -11,7 +11,7 @@ function DepositContent() {
         <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
           <MapPin className="mb-3 h-5 w-5 text-[#2864A8]" />
           <h2 className="text-sm font-semibold text-[#102A43]">Where to drop off</h2>
-          <p className="mt-1 text-sm text-[#728096]">AS 1, IGCSE High School Block, Third Floor.</p>
+          <p className="mt-1 text-sm text-[#728096]">CS Academy campus thrift store — exact room announced soon.</p>
         </div>
         <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
           <Clock className="mb-3 h-5 w-5 text-[#2864A8]" />

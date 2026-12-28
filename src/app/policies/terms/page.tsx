@@ -12,7 +12,7 @@ export const metadata = {
 const SECTIONS = [
   {
     title: "1. Acceptance & Platform Ownership",
-    body: "By registering or transacting on UPCYCLE, you agree to these Terms & Conditions. UPCYCLE was founded solely by Saikrish Karthikeyan (Sole Founder & CEO), with operations and marketing managed by Athithya A (Manager & CMO).",
+    body: "By registering or transacting on UPCYCLE, you agree to these Terms & Conditions. UPCYCLE is co-founded by Saikrish Karthikeyan (Co-Founder & CEO) and Athithya A (Co-Founder, Manager & CMO).",
   },
   {
     title: "2. Community Eligibility & Accounts",
