@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import Link from "next/link";
 import { DashboardShell } from "@/components/layout/DashboardShell";
-import { SELLER_NAV } from "@/app/seller/page";
+import { SELLER_NAV } from "@/components/layout/nav";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 import { StatusBadge } from "@/components/ui/Badge";
@@ -27,10 +28,10 @@ export default function SellerListingsPage() {
   }, [user]);
 
   return (
-    <DashboardShell title="Seller Studio" subtitle="My Listings" items={SELLER_NAV}>
+    <DashboardShell title="Selling" subtitle="My Listings" items={SELLER_NAV}>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-[#102A43]">My Listings</h1>
-        <Link href="/seller/listings/new" className="rounded-lg bg-[#2864A8] px-4 py-2 text-sm font-medium text-white">
+        <h1 className="page-title">My Listings</h1>
+        <Link href="/seller/listings/new" className={buttonClass("primary", "md")}>
           + New Listing
         </Link>
       </div>
@@ -43,9 +44,9 @@ export default function SellerListingsPage() {
           actionHref="/seller/listings/new"
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#E2E8F0] bg-[#F7F9FC] text-xs uppercase text-[#728096]">
+            <thead className="border-b border-line bg-bg text-xs uppercase text-ink-muted">
               <tr>
                 <th className="px-4 py-3">Item</th>
                 <th className="px-4 py-3">Code</th>
@@ -55,17 +56,17 @@ export default function SellerListingsPage() {
                 <th className="px-4 py-3">Created</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-line">
               {products.map((p) => (
-                <tr key={p.id} className="hover:bg-[#F7F9FC]">
-                  <td className="px-4 py-3 font-medium text-[#102A43]">{p.title}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-[#728096]">{p.listing_code}</td>
+                <tr key={p.id} className="hover:bg-bg">
+                  <td className="px-4 py-3 font-medium text-heading">{p.title}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-ink-muted">{p.listing_code}</td>
                   <td className="px-4 py-3 tabular-nums font-medium">{formatCurrency(p.asking_price)}</td>
                   <td className="px-4 py-3 text-xs">
                     Seller {p.seller_quality_rating}/5 · Verifier {p.verifier_quality_rating ? `${p.verifier_quality_rating}/5` : "—"}
                   </td>
                   <td className="px-4 py-3"><StatusBadge status={p.status} /></td>
-                  <td className="px-4 py-3 text-xs text-[#728096]">{formatDate(p.created_at)}</td>
+                  <td className="px-4 py-3 text-xs text-ink-muted">{formatDate(p.created_at)}</td>
                 </tr>
               ))}
             </tbody>

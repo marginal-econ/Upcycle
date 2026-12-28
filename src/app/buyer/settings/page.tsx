@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { DashboardShell } from "@/components/layout/DashboardShell";
-import { BUYER_NAV } from "@/app/buyer/page";
+import { BUYER_NAV } from "@/components/layout/nav";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
@@ -47,22 +47,22 @@ export default function BuyerSettingsPage() {
   };
 
   return (
-    <DashboardShell title="Buyer Portal" subtitle="Profile Settings" items={BUYER_NAV}>
-      <h1 className="mb-6 text-2xl font-semibold text-[#102A43]">Profile Settings</h1>
-      <form onSubmit={handleSave} className="max-w-xl space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-6">
+    <DashboardShell title="Buying" subtitle="Profile Settings" items={BUYER_NAV}>
+      <h1 className="page-title mb-6">Profile Settings</h1>
+      <form onSubmit={handleSave} className="max-w-xl space-y-4 rounded-xl border border-line bg-surface p-6">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-[#263746]">Email</label>
-          <input disabled value={user?.email || ""} className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-[#F1F6FB] px-3 text-sm text-[#728096]" />
+          <label className="field-label">Email</label>
+          <input disabled value={user?.email || ""} className="field w-full" />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-[#263746]">Full Name</label>
-          <input required value={fullName} onChange={(e) => setFullName(e.target.value)} className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#102A43]" />
+          <label className="field-label">Full Name</label>
+          <input required value={fullName} onChange={(e) => setFullName(e.target.value)} className="field" />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-[#263746]">Grade / Department</label>
-          <input value={grade} onChange={(e) => setGrade(e.target.value)} className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#102A43]" />
+          <label className="field-label">Grade / Department</label>
+          <input value={grade} onChange={(e) => setGrade(e.target.value)} className="field" />
         </div>
-        <Button type="submit" variant="navy" isLoading={saving}>Save changes</Button>
+        <Button type="submit" variant="primary" isLoading={saving}>Save changes</Button>
       </form>
     </DashboardShell>
   );

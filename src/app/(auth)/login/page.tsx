@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
@@ -11,7 +11,9 @@ import { createClient } from "@/lib/supabase/client";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/marketplace";
+  const requested = searchParams.get("next") || "";
+  // Only ever redirect within this site
+  const next = /^\/(?![\/\\])/.test(requested) ? requested : "/marketplace";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,19 +39,19 @@ function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F9FC] px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-bg px-4 py-12">
       <Link href="/" className="mb-8">
         <Logo variant="dark" size={36} />
       </Link>
-      <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-xs">
-        <h1 className="text-2xl font-semibold text-[#102A43]">Sign in to UPCYCLE</h1>
-        <p className="mt-1 text-sm text-[#728096]">
+      <div className="w-full max-w-md rounded-xl border border-line bg-surface p-8 shadow-xs">
+        <h1 className="page-title">Sign in to UPCYCLE</h1>
+        <p className="mt-1 text-sm text-ink-muted">
           Access the private community marketplace, reservations, and dashboards.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-[#263746]">
+            <label htmlFor="email" className="field-label">
               Email address
             </label>
             <input
@@ -59,15 +61,15 @@ function LoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@school.edu"
-              className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-3 text-sm text-[#102A43] focus:border-[#2864A8] focus:bg-white focus:outline-none"
+              className="field"
             />
           </div>
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label htmlFor="password" className="text-xs font-medium text-[#263746]">
+              <label htmlFor="password" className="text-xs font-medium text-ink">
                 Password
               </label>
-              <Link href="/forgot-password" className="text-xs font-medium text-[#2864A8] hover:underline">
+              <Link href="/forgot-password" className="text-xs font-medium text-accent hover:underline">
                 Forgot password?
               </Link>
             </div>
@@ -78,17 +80,17 @@ function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-3 text-sm text-[#102A43] focus:border-[#2864A8] focus:bg-white focus:outline-none"
+              className="field"
             />
           </div>
-          <Button type="submit" variant="navy" size="lg" className="w-full" isLoading={loading}>
+          <Button type="submit" variant="primary" size="lg" className="w-full" isLoading={loading}>
             Sign in
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-[#728096]">
+        <p className="mt-6 text-center text-sm text-ink-muted">
           New to UPCYCLE?{" "}
-          <Link href="/register" className="font-medium text-[#2864A8] hover:underline">
+          <Link href="/register" className="font-medium text-accent hover:underline">
             Create an account
           </Link>
         </p>
@@ -99,7 +101,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F9FC]" />}>
+    <Suspense>
       <LoginForm />
     </Suspense>
   );

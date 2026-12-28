@@ -1,27 +1,14 @@
-﻿import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { CartProvider } from "@/components/providers/CartProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import "@fontsource-variable/instrument-sans";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
-    default: "UPCYCLE — Good Things Deserve Another Life",
+    default: "UPCYCLE | Buy and sell pre-loved things",
     template: "%s | UPCYCLE",
   },
   description:
@@ -36,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${manrope.variable}`}>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -44,19 +31,19 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#F7F9FC] text-[#263746] antialiased">
+      <body className="min-h-screen font-sans max-md:pb-16">
         <ThemeProvider>
           <AuthProvider>
             <CartProvider>
               {children}
               <Toaster
-                position="bottom-right"
+                position="top-center"
                 richColors
                 toastOptions={{
                   style: {
                     borderRadius: "10px",
-                    border: "1px solid #E2E8F0",
-                    fontFamily: "var(--font-inter), sans-serif",
+                    border: "1px solid var(--line)",
+                    fontFamily: "inherit",
                   },
                 }}
               />

@@ -2,176 +2,266 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------------------------------------------------------------------------
+   Design tokens. Every colour in the app comes from here: use the Tailwind
+   names below (bg-surface, text-heading, border-line …), never raw hex values.
+   Dark mode only redefines these variables.
+
+   Balance: about 60% white, 30% blue, 10% amber.
+   - Blue means "you can act on this": buttons, links, focus, our own rating.
+   - Amber sits opposite blue on the colour wheel, so it stands out most.
+     It is kept for prices on the banner and nothing else.
+   - Neutrals are tinted slightly blue so greys and blues sit together.
+--------------------------------------------------------------------------- */
 :root {
-  --navy: #102a43;
-  --ocean: #163a5f;
-  --primary: #2864a8;
-  --secondary: #477eba;
-  --muted-blue: #6e91b8;
-  --powder: #dceaf7;
-  --ice: #f1f6fb;
-  --bg: #f7f9fc;
-  --white: #ffffff;
-  --ink: #263746;
-  --ink-muted: #728096;
-  --border: #e2e8f0;
-  --success: #15803d;
+  --navy: #0b2e66;
+  --ocean: #0a3d8a;
+  --primary: #0b5cd5;
+  --primary-hover: #0849ab;
+  --accent: #0b5cd5; /* links, icons, focus */
+  --secondary: #3b7de0;
+  --muted-blue: #7d97ba;
+  --powder: #dfebfc;
+  --powder-strong: #c9ddf9;
+  --ice: #f2f6fc;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --heading: #101c2e;
+  --ink: #2b3a4e;
+  --ink-muted: #5a6a80;
+  --on-navy: #d6e4fa;
+  --line: #d8e0ea;
+  --tag: #ffb92e; /* the thrift-room price tag, reserved for prices */
+  --tag-ink: #2e1f00;
+  --success: #166534;
   --success-bg: #ecfdf3;
-  --warning: #b45309;
-  --warning-bg: #fffbeb;
+  --warning: #92400e;
+  --warning-bg: #fff8e6;
   --danger: #b91c1c;
   --danger-bg: #fef2f2;
+  color-scheme: light;
 }
 
 .dark {
-  --bg: #0b1929;
-  --white: #102a43;
-  --ice: #132f4c;
-  --powder: #1c4166;
-  --ink: #e8f1fa;
+  --navy: #12408c;
+  --ocean: #184fa8;
+  --primary: #2a72e8;
+  --primary-hover: #4586f0;
+  --accent: #82b1ff;
+  --muted-blue: #6f95bd;
+  --powder: #1b3763;
+  --powder-strong: #24477d;
+  --ice: #152238;
+  --bg: #0e1726;
+  --surface: #131f33;
+  --heading: #f1f6fb;
+  --ink: #d3e0ed;
   --ink-muted: #9ab3cc;
-  --border: #1e3a5f;
+  --line: #2a3a54;
+  --success: #86efac;
+  --success-bg: #0f3327;
+  --warning: #fcd980;
+  --warning-bg: #3a2c10;
+  --danger: #fca5a5;
+  --danger-bg: #431c22;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-navy: var(--navy);
   --color-ocean: var(--ocean);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
   --color-secondary: var(--secondary);
   --color-muted-blue: var(--muted-blue);
   --color-powder: var(--powder);
+  --color-powder-strong: var(--powder-strong);
   --color-ice: var(--ice);
   --color-bg: var(--bg);
-  --color-surface: var(--white);
+  --color-surface: var(--surface);
+  --color-heading: var(--heading);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
-  --color-border-subtle: var(--border);
-  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --color-on-navy: var(--on-navy);
+  --color-line: var(--line);
+  --color-tag: var(--tag);
+  --color-tag-ink: var(--tag-ink);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --font-sans: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg);
-  color: var(--ink);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
-body {
-  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
-  background-color: var(--bg);
-  color: var(--ink);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
+@layer components {
+  .page-title {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .field {
+    height: 2.75rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+    color: var(--heading);
+    padding-inline: 0.75rem;
+    font-size: 1rem; /* 16px stops iOS zooming into inputs */
+    transition: border-color 0.15s;
+  }
+  .field::placeholder {
+    color: var(--ink-muted);
+    opacity: 0.8;
+  }
+  .field:hover {
+    border-color: var(--muted-blue);
+  }
+  .field:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+    border-color: var(--accent);
+  }
+  textarea.field {
+    height: auto;
+    padding-block: 0.625rem;
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 550;
+    color: var(--ink);
+  }
+  /* Swing tag: angled corners and a punched hole on the left */
+  .price-tag {
+    display: inline-flex;
+    align-items: center;
+    background: radial-gradient(circle at 0.7em 50%, transparent 0.17em, var(--tag) 0.2em);
+    color: var(--tag-ink);
+    clip-path: polygon(0.55em 0, 100% 0, 100% 100%, 0.55em 100%, 0 70%, 0 30%);
+    padding: 0.2em 0.6em 0.2em 1.2em;
+    border-radius: 0 0.25em 0.25em 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 640px) {
+    .page-title { font-size: 1.75rem; }
+    .field { font-size: 0.9375rem; }
+  }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.02em;
+/* ---------------------------------------------------------------------------
+   Motion. CSS only: content is never hidden waiting for JavaScript, and the
+   reduced-motion rule at the end of this file switches all of it off.
+--------------------------------------------------------------------------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes shelve {
+  from { opacity: 0; transform: translateY(-28px) scale(0.97); }
+}
+@keyframes tag-drop {
+  0% { opacity: 0; transform: rotate(-38deg); }
+  35% { opacity: 1; transform: rotate(16deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(4deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes tag-swing {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(9deg); }
+  55% { transform: rotate(-6deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  55% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
 }
 
-/* Harmonious Dark Mode Adaptation across all existing surfaces & tokens */
-html.dark body {
-  background-color: #0b1929;
-  color: #e8f1fa;
-}
-html.dark .bg-white,
-html.dark .bg-white\/95 {
-  background-color: #102a43 !important;
-}
-html.dark .bg-\[\#F7F9FC\] {
-  background-color: #0b1929 !important;
-}
-html.dark .bg-\[\#F1F6FB\] {
-  background-color: #132f4c !important;
-}
-html.dark .bg-\[\#DCEAF7\],
-html.dark .bg-\[\#DCEAF7\]\/45,
-html.dark .bg-\[\#DCEAF7\]\/65 {
-  background-color: #1a3b5e !important;
-}
-html.dark .border-\[\#E2E8F0\],
-html.dark .border-\[\#DCEAF7\] {
-  border-color: #1e3a5f !important;
-}
-html.dark .divide-\[\#E2E8F0\] > :not(:first-child) {
-  border-color: #1e3a5f !important;
-}
-html.dark .text-\[\#102A43\] {
-  color: #f1f6fb !important;
-}
-html.dark .text-\[\#163A5F\] {
-  color: #dceaf7 !important;
-}
-html.dark .text-\[\#263746\] {
-  color: #d6e3f0 !important;
-}
-html.dark .text-\[\#728096\] {
-  color: #9ab3cc !important;
-}
-html.dark .text-\[\#2864A8\] {
-  color: #6ea8e5 !important;
-}
-html.dark header {
-  background-color: rgba(11, 25, 41, 0.94) !important;
-  border-color: #1e3a5f !important;
-}
-html.dark input,
-html.dark select,
-html.dark textarea {
-  background-color: #0e2238 !important;
-  border-color: #26486d !important;
-  color: #f1f6fb !important;
-}
-html.dark input::placeholder,
-html.dark textarea::placeholder {
-  color: #7c9ab8 !important;
-}
-html.dark footer {
-  background-color: #07121e !important;
-  border-color: #1e3a5f !important;
-}
-html.dark .hover\:bg-\[\#F1F6FB\]:hover {
-  background-color: #163a5f !important;
-}
-html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14) !important; }
-html.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.14) !important; }
-html.dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.14) !important; }
-html.dark .text-amber-900,
-html.dark .text-amber-800 { color: #fde68a !important; }
-html.dark .text-emerald-800,
-html.dark .text-emerald-700 { color: #a7f3d0 !important; }
-html.dark .text-red-700 { color: #fecaca !important; }
+.rise { animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+.shelve { animation: shelve 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+.pop { animation: pop 0.35s ease-out; }
+.menu-in { animation: menu-in 0.18s ease-out; }
+.fade-in { animation: fade-in 0.3s ease-out; }
 
-/* Subtle custom scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* The tag hangs from its punched hole, so it swings around that point */
+.price-tag { transform-origin: 0.7em 50%; }
+.tag-drop { animation: tag-drop 0.9s ease-out both; animation-delay: var(--d, 0ms); }
+@media (hover: hover) {
+  .group:hover .price-tag { animation: tag-swing 0.7s ease-in-out; }
+  /* Keep tag-drop listed, or it would replay when the pointer leaves */
+  .group:hover .tag-drop { animation: tag-drop 0.9s ease-out var(--d, 0ms) both, tag-swing 0.7s ease-in-out; }
 }
-::-webkit-scrollbar-track {
-  background: var(--bg);
+
+/* Cards settle into place as they scroll into view */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
 }
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
+
+/* Help answers open smoothly where the browser supports it */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.25s ease, content-visibility 0.25s allow-discrete;
+  }
+  details[open]::details-content { height: auto; }
 }
-html.dark ::-webkit-scrollbar-thumb {
-  background: #284b70;
+
+.no-scrollbar {
+  scrollbar-width: none;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted-blue);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
 }

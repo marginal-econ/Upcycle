@@ -78,49 +78,49 @@ export default function AdminCashReconciliationPage() {
   };
 
   return (
-    <DashboardShell title="Admin Console" subtitle="Cash Reconciliation" items={ADMIN_NAV}>
-      <h1 className="mb-2 text-2xl font-semibold text-[#102A43]">Daily Cash Reconciliation</h1>
-      <p className="mb-6 text-sm text-[#728096]">
+    <DashboardShell title="Admin" subtitle="Cash Reconciliation" items={ADMIN_NAV}>
+      <h1 className="page-title mb-2">Daily Cash Reconciliation</h1>
+      <p className="mb-6 text-sm text-ink-muted">
         Verify physical cash drawer balances against immutable POS cash transactions.
       </p>
 
-      <div className="max-w-2xl space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-6">
+      <div className="max-w-2xl space-y-4 rounded-xl border border-line bg-surface p-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#263746]">Opening Balance (₹)</label>
-            <input type="number" value={openingBalance} onChange={(e) => setOpeningBalance(e.target.value)} className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+            <label className="field-label">Opening Balance (₹)</label>
+            <input type="number" value={openingBalance} onChange={(e) => setOpeningBalance(e.target.value)} className="field" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#263746]">Cash Sales Today (auto)</label>
-            <input disabled value={formatCurrency(cashSales)} className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-[#F1F6FB] px-3 text-sm font-semibold text-[#102A43]" />
+            <label className="field-label">Cash Sales Today (auto)</label>
+            <input disabled value={formatCurrency(cashSales)} className="field w-full font-semibold" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#263746]">Cash Refunds Today (auto)</label>
-            <input disabled value={formatCurrency(cashRefunds)} className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-[#F1F6FB] px-3 text-sm font-semibold text-[#102A43]" />
+            <label className="field-label">Cash Refunds Today (auto)</label>
+            <input disabled value={formatCurrency(cashRefunds)} className="field w-full font-semibold" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#263746]">Authorised Adjustments (₹)</label>
-            <input type="number" value={adjustments} onChange={(e) => setAdjustments(e.target.value)} className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+            <label className="field-label">Authorised Adjustments (₹)</label>
+            <input type="number" value={adjustments} onChange={(e) => setAdjustments(e.target.value)} className="field" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#263746]">Deposits / Transfers Out (₹)</label>
-            <input type="number" value={deposits} onChange={(e) => setDeposits(e.target.value)} className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+            <label className="field-label">Deposits / Transfers Out (₹)</label>
+            <input type="number" value={deposits} onChange={(e) => setDeposits(e.target.value)} className="field" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#263746]">Actual Counted Cash (₹)</label>
-            <input type="number" value={actualClosing} onChange={(e) => setActualClosing(e.target.value)} placeholder={String(expectedClosing)} className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+            <label className="field-label">Actual Counted Cash (₹)</label>
+            <input type="number" value={actualClosing} onChange={(e) => setActualClosing(e.target.value)} placeholder={String(expectedClosing)} className="field" />
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg bg-[#F1F6FB] p-4 text-sm">
+        <div className="flex items-center justify-between rounded-lg bg-ice p-4 text-sm">
           <span>Expected Closing: <strong>{formatCurrency(expectedClosing)}</strong></span>
-          <span className={Math.abs(difference) > 0.01 ? "font-semibold text-red-700" : "font-semibold text-emerald-700"}>
+          <span className={Math.abs(difference) > 0.01 ? "font-semibold text-danger" : "font-semibold text-success"}>
             Difference: {formatCurrency(difference)}
           </span>
         </div>
 
-        <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Reconciliation notes…" className="w-full rounded-lg border border-[#E2E8F0] p-3 text-sm" />
-        <Button variant="navy" isLoading={saving} onClick={handleConfirm}>Confirm Daily Reconciliation</Button>
+        <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Reconciliation notes…" className="field" />
+        <Button variant="primary" isLoading={saving} onClick={handleConfirm}>Confirm Daily Reconciliation</Button>
       </div>
     </DashboardShell>
   );

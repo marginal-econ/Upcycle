@@ -15,8 +15,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Old category links keep working
+  async redirects() {
+    const moved = {
+      electronics: "gadgets", photography: "gadgets", books: "textbooks", fashion: "uniforms",
+      "home-furniture": "desk-room", "art-hobbies": "art-lab", collectibles: "games", "kitchen-everyday": "bags-bottles",
+    };
+    return Object.entries(moved).map(([from, to]) => ({
+      source: `/categories/${from}`,
+      destination: `/categories/${to}`,
+      permanent: true,
+    }));
+  },
   experimental: {
-    optimizePackageImports: ["lucide-react", "recharts", "framer-motion"],
+    optimizePackageImports: ["lucide-react", "recharts"],
   },
 };
 

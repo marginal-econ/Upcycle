@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 
 interface LogoProps {
   variant?: "dark" | "light" | "icon";
@@ -51,8 +51,8 @@ export function Logo({ variant = "dark", className = "", size = 32 }: LogoProps)
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       {icon}
       <span
-        className={`font-[family-name:var(--font-manrope)] text-[19px] font-bold tracking-[0.06em] ${
-          isLight ? "text-white" : "text-[#102A43] dark:text-white"
+        className={`text-[19px] font-bold tracking-[0.06em] ${
+          isLight ? "text-white" : "text-heading dark:text-white"
         }`}
       >
         UPCYCLE

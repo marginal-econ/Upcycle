@@ -5,12 +5,12 @@ import { STATUS_META } from "@/types/database";
 type Tone = "green" | "amber" | "red" | "blue" | "slate" | "navy";
 
 const TONE_CLASSES: Record<Tone, string> = {
-  green: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  amber: "bg-amber-50 text-amber-800 border-amber-200",
-  red: "bg-red-50 text-red-700 border-red-200",
-  blue: "bg-[#F1F6FB] text-[#2864A8] border-[#DCEAF7]",
-  slate: "bg-slate-100 text-slate-700 border-slate-200",
-  navy: "bg-[#102A43] text-white border-[#102A43]",
+  green: "bg-success-bg text-success border-success/25",
+  amber: "bg-warning-bg text-warning border-warning/25",
+  red: "bg-danger-bg text-danger border-danger/25",
+  blue: "bg-ice text-accent border-powder",
+  slate: "bg-ice text-ink border-line",
+  navy: "bg-navy text-white border-navy",
 };
 
 export function Badge({

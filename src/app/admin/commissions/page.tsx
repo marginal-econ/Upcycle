@@ -70,35 +70,35 @@ export default function AdminCommissionsPage() {
   };
 
   return (
-    <DashboardShell title="Admin Console" subtitle="Commission Engine" items={ADMIN_NAV}>
-      <h1 className="mb-2 text-2xl font-semibold text-[#102A43]">Commission Management</h1>
-      <p className="mb-6 text-sm text-[#728096]">
+    <DashboardShell title="Admin" subtitle="Commission Engine" items={ADMIN_NAV}>
+      <h1 className="page-title mb-2">Commission Management</h1>
+      <p className="mb-6 text-sm text-ink-muted">
         Configure global and category-specific commission rates. Completed transactions store an
         immutable rate snapshot so future changes never alter historical records.
       </p>
 
-      <form onSubmit={handleSaveRule} className="mb-8 grid gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:grid-cols-4 sm:items-end">
+      <form onSubmit={handleSaveRule} className="mb-8 grid gap-4 rounded-xl border border-line bg-surface p-5 sm:grid-cols-4 sm:items-end">
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#263746]">Rule Name</label>
-          <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Holiday Promo Rate" className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+          <label className="field-label">Rule Name</label>
+          <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Holiday Promo Rate" className="field" />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#263746]">Category (blank = Global)</label>
-          <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm">
+          <label className="field-label">Category (blank = Global)</label>
+          <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="field">
             <option value="">Global Default</option>
             {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#263746]">Rate (%)</label>
-          <input type="number" step="0.5" min="0" max="50" required value={rate} onChange={(e) => setRate(e.target.value)} className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+          <label className="field-label">Rate (%)</label>
+          <input type="number" step="0.5" min="0" max="50" required value={rate} onChange={(e) => setRate(e.target.value)} className="field" />
         </div>
-        <Button type="submit" variant="navy" isLoading={saving}>Add Rule</Button>
+        <Button type="submit" variant="primary" isLoading={saving}>Add Rule</Button>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-[#E2E8F0] bg-[#F7F9FC] text-xs uppercase text-[#728096]">
+          <thead className="border-b border-line bg-bg text-xs uppercase text-ink-muted">
             <tr>
               <th className="px-4 py-3">Rule</th>
               <th className="px-4 py-3">Scope</th>
@@ -106,14 +106,14 @@ export default function AdminCommissionsPage() {
               <th className="px-4 py-3">Quick Edit</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2E8F0]">
+          <tbody className="divide-y divide-line">
             {rules.map((r) => (
               <tr key={r.id}>
-                <td className="px-4 py-3 font-medium text-[#102A43]">{r.name}</td>
+                <td className="px-4 py-3 font-medium text-heading">{r.name}</td>
                 <td className="px-4 py-3">
                   {r.is_global_default ? <Badge tone="navy">Global Default</Badge> : <Badge tone="blue">{r.category?.name || "Category"}</Badge>}
                 </td>
-                <td className="px-4 py-3 tabular-nums font-bold text-[#102A43]">{r.rate_percent}%</td>
+                <td className="px-4 py-3 tabular-nums font-bold text-heading">{r.rate_percent}%</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-1.5">
                     {[8, 10, 12].map((val) => (
@@ -121,7 +121,7 @@ export default function AdminCommissionsPage() {
                         key={val}
                         type="button"
                         onClick={() => handleUpdateRate(r.id, val)}
-                        className="rounded border border-[#E2E8F0] px-2 py-1 text-xs hover:bg-[#F1F6FB] cursor-pointer"
+                        className="rounded border border-line px-2 py-1 text-xs hover:bg-ice cursor-pointer"
                       >
                         {val}%
                       </button>

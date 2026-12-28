@@ -54,34 +54,34 @@ export default function AdminCategoriesPage() {
   };
 
   return (
-    <DashboardShell title="Admin Console" subtitle="Dynamic Categories" items={ADMIN_NAV}>
-      <h1 className="mb-2 text-2xl font-semibold text-[#102A43]">Category Management</h1>
-      <p className="mb-6 text-sm text-[#728096]">
+    <DashboardShell title="Admin" subtitle="Dynamic Categories" items={ADMIN_NAV}>
+      <h1 className="page-title mb-2">Category Management</h1>
+      <p className="mb-6 text-sm text-ink-muted">
         Create new product categories dynamically without code changes.
       </p>
 
-      <form onSubmit={handleAdd} className="mb-8 grid gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:grid-cols-4 sm:items-end">
+      <form onSubmit={handleAdd} className="mb-8 grid gap-4 rounded-xl border border-line bg-surface p-5 sm:grid-cols-4 sm:items-end">
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#263746]">Category Name</label>
-          <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Gaming Gear" className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+          <label className="field-label">Category Name</label>
+          <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Gaming Gear" className="field" />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#263746]">Description</label>
-          <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Controllers, headsets, stands…" className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+          <label className="field-label">Description</label>
+          <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Controllers, headsets, stands…" className="field" />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#263746]">Default Fee % (opt.)</label>
-          <input type="number" step="0.5" min="0" max="50" value={commission} onChange={(e) => setCommission(e.target.value)} placeholder="10" className="h-10 w-full rounded-lg border border-[#E2E8F0] px-3 text-sm" />
+          <label className="field-label">Default Fee % (opt.)</label>
+          <input type="number" step="0.5" min="0" max="50" value={commission} onChange={(e) => setCommission(e.target.value)} placeholder="10" className="field" />
         </div>
-        <Button type="submit" variant="navy" isLoading={saving}>Add Category</Button>
+        <Button type="submit" variant="primary" isLoading={saving}>Add Category</Button>
       </form>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((c) => (
-          <div key={c.id} className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-            <p className="font-semibold text-[#102A43]">{c.name}</p>
-            <p className="text-xs font-mono text-[#728096]">/{c.slug}</p>
-            <p className="mt-1.5 text-xs text-[#263746]">{c.description}</p>
+          <div key={c.id} className="rounded-xl border border-line bg-surface p-4">
+            <p className="font-semibold text-heading">{c.name}</p>
+            <p className="text-xs font-mono text-ink-muted">/{c.slug}</p>
+            <p className="mt-1.5 text-xs text-ink">{c.description}</p>
           </div>
         ))}
       </div>

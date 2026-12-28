@@ -51,26 +51,26 @@ export default function AdminProhibitedPage() {
   };
 
   return (
-    <DashboardShell title="Admin Console" subtitle="Prohibited Products" items={ADMIN_NAV}>
-      <h1 className="mb-2 text-2xl font-semibold text-[#102A43]">Prohibited Products & Keywords</h1>
-      <p className="mb-6 text-sm text-[#728096]">
+    <DashboardShell title="Admin" subtitle="Prohibited Products" items={ADMIN_NAV}>
+      <h1 className="page-title mb-2">Prohibited Products & Keywords</h1>
+      <p className="mb-6 text-sm text-ink-muted">
         Every new listing is scanned server-side against these rules before creation.
       </p>
 
-      <form onSubmit={handleAdd} className="mb-8 grid gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:grid-cols-4 sm:items-end">
-        <input required value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="Keyword (e.g., vape)" className="h-10 rounded-lg border border-[#E2E8F0] px-3 text-sm" />
-        <select value={action} onChange={(e) => setAction(e.target.value as "flag" | "block")} className="h-10 rounded-lg border border-[#E2E8F0] px-3 text-sm">
+      <form onSubmit={handleAdd} className="mb-8 grid gap-4 rounded-xl border border-line bg-surface p-5 sm:grid-cols-4 sm:items-end">
+        <input required value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="Keyword (e.g., vape)" className="field sm:w-auto" />
+        <select value={action} onChange={(e) => setAction(e.target.value as "flag" | "block")} className="field sm:w-auto">
           <option value="flag">Flag for review</option>
           <option value="block">Block listing</option>
         </select>
-        <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Policy reason" className="h-10 rounded-lg border border-[#E2E8F0] px-3 text-sm" />
-        <Button type="submit" variant="navy">Add Rule</Button>
+        <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Policy reason" className="field sm:w-auto" />
+        <Button type="submit" variant="primary">Add Rule</Button>
       </form>
 
       <div className="flex flex-wrap gap-2">
         {keywords.map((k) => (
-          <div key={k.id} className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm">
-            <span className="font-mono font-medium text-[#102A43]">{k.keyword}</span>
+          <div key={k.id} className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm">
+            <span className="font-mono font-medium text-heading">{k.keyword}</span>
             <Badge tone={k.action === "block" ? "red" : "amber"}>{k.action}</Badge>
           </div>
         ))}

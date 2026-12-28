@@ -1,64 +1,68 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 
+const COLUMNS = [
+  {
+    title: "Shop and sell",
+    links: [
+      ["/marketplace", "Browse everything"],
+      ["/categories", "Categories"],
+      ["/seller/listings/new", "Sell an item"],
+      ["/how-it-works", "How it works"],
+    ],
+  },
+  {
+    title: "UPCYCLE",
+    links: [
+      ["/about", "About UPCYCLE"],
+      ["/impact", "Our impact"],
+      ["/help", "Help"],
+      ["/contact", "Visit the thrift room"],
+    ],
+  },
+  {
+    title: "Policies",
+    links: [
+      ["/policies/prohibited-products", "Prohibited products"],
+      ["/policies/verification-standard", "How we verify"],
+      ["/policies/community-guidelines", "Community guidelines"],
+      ["/policies/returns-refunds", "Returns and refunds"],
+      ["/policies/terms", "Terms"],
+      ["/policies/privacy", "Privacy"],
+    ],
+  },
+];
+
 export function Footer() {
   return (
-    <footer className="border-t border-[#E2E8F0] bg-[#102A43] text-[#DCEAF7]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <Logo variant="light" size={32} />
-            <p className="max-w-xs text-sm leading-relaxed text-[#DCEAF7]/80">
-              Good Things Deserve Another Life. Discover. Reuse. Resell. A private, physically
-              verified community recommerce marketplace.
+    <footer className="mt-auto border-t border-line bg-ice text-ink">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <Logo variant="dark" size={32} />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
+              Buy and sell pre-loved things in our community. Everything passes through our thrift room.
             </p>
           </div>
-
-          <div>
-            <h4 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-white">
-              Marketplace
-            </h4>
-            <ul className="space-y-2.5 text-sm text-[#DCEAF7]/80">
-              <li><Link href="/marketplace" className="hover:text-white">Explore All Items</Link></li>
-              <li><Link href="/categories" className="hover:text-white">Browse Categories</Link></li>
-              <li><Link href="/how-it-works" className="hover:text-white">How It Works</Link></li>
-              <li><Link href="/sell" className="hover:text-white">Sell on UPCYCLE</Link></li>
-              <li><Link href="/about" className="hover:text-white">About &amp; Team</Link></li>
-              <li><Link href="/impact" className="hover:text-white">Background &amp; SDGs</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-white">
-              Support
-            </h4>
-            <ul className="space-y-2.5 text-sm text-[#DCEAF7]/80">
-              <li><Link href="/help" className="hover:text-white">Help Centre</Link></li>
-              <li><Link href="/contact" className="hover:text-white">Contact Thrift Room</Link></li>
-              <li><Link href="/buyer" className="hover:text-white">Buyer Dashboard</Link></li>
-              <li><Link href="/seller" className="hover:text-white">Seller Dashboard</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-white">
-              Policies &amp; Docs
-            </h4>
-            <ul className="space-y-2.5 text-sm text-[#DCEAF7]/80">
-              <li><Link href="/policies/prohibited-products" className="hover:text-white">Prohibited Products</Link></li>
-              <li><Link href="/policies/verification-standard" className="hover:text-white">Verification Standard</Link></li>
-              <li><Link href="/policies/community-guidelines" className="hover:text-white">Community Guidelines</Link></li>
-              <li><Link href="/policies/returns-refunds" className="hover:text-white">Returns &amp; Refunds</Link></li>
-              <li><Link href="/policies/terms" className="hover:text-white">Terms &amp; Conditions</Link></li>
-              <li><Link href="/policies/privacy" className="hover:text-white">Privacy Policy</Link></li>
-            </ul>
-          </div>
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h2 className="text-sm font-semibold text-heading">{col.title}</h2>
+              <ul className="mt-3 text-sm text-ink-muted">
+                {col.links.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="inline-block py-1.5 hover:text-accent hover:underline">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#DCEAF7]/65 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} UPCYCLE. All rights reserved.</p>
-          <p>Sandbox payment mode active until provider credentials and onboarding are completed.</p>
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row">
+          <p>© {new Date().getFullYear()} UPCYCLE</p>
+          <p>Online payments are in test mode. No real money is charged.</p>
         </div>
       </div>
     </footer>

@@ -18,7 +18,7 @@ import type { NavItem } from "@/components/layout/DashboardShell";
 
 export const ADMIN_NAV: NavItem[] = [
   { href: "/admin", label: "Overview", icon: React.createElement(LayoutDashboard, { className: "h-4 w-4" }) },
-  { href: "/admin/verification", label: "Verification", icon: React.createElement(ClipboardCheck, { className: "h-4 w-4" }) },
+  { href: "/admin/verification", label: "Rate items", icon: React.createElement(ClipboardCheck, { className: "h-4 w-4" }) },
   { href: "/admin/inventory", label: "Inventory", icon: React.createElement(Boxes, { className: "h-4 w-4" }) },
   { href: "/admin/orders", label: "Orders", icon: React.createElement(ShoppingCart, { className: "h-4 w-4" }) },
   { href: "/admin/pos", label: "Physical POS", icon: React.createElement(CreditCard, { className: "h-4 w-4" }) },

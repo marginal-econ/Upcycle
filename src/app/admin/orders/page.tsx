@@ -21,11 +21,11 @@ export default function AdminOrdersPage() {
   }, []);
 
   return (
-    <DashboardShell title="Admin Console" subtitle="Orders" items={ADMIN_NAV}>
-      <h1 className="mb-6 text-2xl font-semibold text-[#102A43]">Orders & Receipts</h1>
-      <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+    <DashboardShell title="Admin" subtitle="Orders" items={ADMIN_NAV}>
+      <h1 className="page-title mb-6">Orders & Receipts</h1>
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-[#E2E8F0] bg-[#F7F9FC] text-xs uppercase text-[#728096]">
+          <thead className="border-b border-line bg-bg text-xs uppercase text-ink-muted">
             <tr>
               <th className="px-4 py-3">Order #</th>
               <th className="px-4 py-3">Channel</th>
@@ -37,20 +37,20 @@ export default function AdminOrdersPage() {
               <th className="px-4 py-3">Date</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2E8F0]">
+          <tbody className="divide-y divide-line">
             {orders.length === 0 ? (
-              <tr><td colSpan={8} className="px-4 py-8 text-center text-[#728096]">No orders yet.</td></tr>
+              <tr><td colSpan={8} className="px-4 py-8 text-center text-ink-muted">No orders yet.</td></tr>
             ) : (
               orders.map((o) => (
                 <tr key={o.id}>
-                  <td className="px-4 py-3 font-mono text-xs font-semibold text-[#102A43]">{o.order_number}</td>
+                  <td className="px-4 py-3 font-mono text-xs font-semibold text-heading">{o.order_number}</td>
                   <td className="px-4 py-3 text-xs capitalize">{o.channel.replace(/_/g, " ")}</td>
                   <td className="px-4 py-3 text-xs capitalize">{o.payment_method.replace(/_/g, " ")}</td>
                   <td className="px-4 py-3 tabular-nums">{formatCurrency(o.subtotal_seller_amount)}</td>
-                  <td className="px-4 py-3 tabular-nums text-[#2864A8]">{formatCurrency(o.commission_total)}</td>
+                  <td className="px-4 py-3 tabular-nums text-accent">{formatCurrency(o.commission_total)}</td>
                   <td className="px-4 py-3 tabular-nums font-semibold">{formatCurrency(o.total_amount)}</td>
                   <td className="px-4 py-3"><StatusBadge status={o.status} /></td>
-                  <td className="px-4 py-3 text-xs text-[#728096]">{formatDateTime(o.created_at)}</td>
+                  <td className="px-4 py-3 text-xs text-ink-muted">{formatDateTime(o.created_at)}</td>
                 </tr>
               ))
             )}

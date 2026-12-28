@@ -24,25 +24,25 @@ export default async function CategoryDetailPage({
   const title = category?.name || slug.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F9FC]">
+    <div className="flex min-h-screen flex-col bg-bg">
       <Navbar />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
         <Link
           href="/categories"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm text-[#728096] hover:text-[#102A43]"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-heading"
         >
           <ArrowLeft className="h-4 w-4" />
           All Categories
         </Link>
-        <div className="mb-8 border-b border-[#E2E8F0] pb-6">
-          <h1 className="text-3xl font-semibold text-[#102A43]">{title}</h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#728096]">
+        <div className="mb-8 border-b border-line pb-6">
+          <h1 className="page-title">{title}</h1>
+          <p className="mt-1.5 max-w-2xl text-sm text-ink-muted">
             {category?.description || "Browse physically verified items in this category."}
           </p>
         </div>
 
         {products.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
             {products.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

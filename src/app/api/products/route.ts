@@ -14,10 +14,37 @@ export async function GET(req: NextRequest) {
   const limit = Math.min(Number(searchParams.get("limit") || 40), 100);
 
   const supabase = await createServerSupabaseClient();
+  // Explicit public fields only: never expose seller_id or supplier identity.
   let query = supabase
     .from("upscycle_products")
     .select(`
-      *,
+      id,
+      school_id,
+      category_id,
+      subcategory_id,
+      listing_code,
+      title,
+      slug,
+      brand,
+      model,
+      description,
+      condition_declared,
+      seller_quality_rating,
+      verifier_quality_rating,
+      verifier_rating_agreement,
+      defects_disclosure,
+      defect_notes,
+      accessories_included,
+      asking_price,
+      display_price,
+      verification_status,
+      status,
+      is_featured,
+      is_unique_find,
+      published_at,
+      view_count,
+      created_at,
+      updated_at,
       category:upscycle_categories(id, name, slug, default_commission_rate),
       images:upscycle_product_images(id, public_url, alt_text, sort_order, is_primary)
     `)

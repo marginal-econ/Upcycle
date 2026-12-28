@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { PackageOpen } from "lucide-react";
-import { Button } from "./Button";
+import { buttonClass } from "./Button";
 
 export function EmptyState({
   title,
@@ -17,18 +17,16 @@ export function EmptyState({
   icon?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#E2E8F0] bg-white px-6 py-14 text-center">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#F1F6FB] text-[#2864A8]">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-line bg-surface px-6 py-14 text-center">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-ice text-accent">
         {icon || <PackageOpen className="h-6 w-6" />}
       </div>
-      <h3 className="text-lg font-semibold text-[#102A43]">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-[#728096]">{description}</p>
+      <h3 className="text-lg font-semibold text-heading">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-ink-muted">{description}</p>
       {actionLabel && actionHref && (
-        <Link href={actionHref} className="mt-6">
-          <Button variant="primary" size="md">
+        <Link href={actionHref} className={buttonClass("primary", "md", "mt-6")}>
             {actionLabel}
-          </Button>
-        </Link>
+          </Link>
       )}
     </div>
   );

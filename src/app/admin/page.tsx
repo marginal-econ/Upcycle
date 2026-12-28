@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import Link from "next/link";
 import {
   ResponsiveContainer,
@@ -71,24 +72,21 @@ export default function AdminOverviewPage() {
   ];
 
   return (
-    <DashboardShell title="Admin Console" subtitle="Operations & Analytics" items={ADMIN_NAV}>
+    <DashboardShell title="Admin" subtitle="Operations & Analytics" items={ADMIN_NAV}>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2864A8]">
-            Control Center
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold text-[#102A43]">Administrator Overview</h1>
+          <h1 className="page-title">Administrator Overview</h1>
         </div>
         <div className="flex items-center gap-2">
           <Badge tone="blue">Sandbox Payment Mode</Badge>
-          <Link href="/admin/pos" className="rounded-lg bg-[#102A43] px-4 py-2 text-sm font-medium text-white hover:bg-[#163A5F]">
+          <Link href="/admin/pos" className={buttonClass("primary", "md")}>
             Open POS Terminal
           </Link>
         </div>
       </div>
 
       {!loading && user && !isStaff && (
-        <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mb-6 rounded-xl border border-warning/25 bg-warning-bg p-4 text-sm text-warning">
           Your current account does not hold a staff role. Backend RLS policies restrict write operations
           to authorised administrators and operators.
         </div>
@@ -105,26 +103,26 @@ export default function AdminOverviewPage() {
           { label: "Online Sales", value: formatCurrency(metrics.onlineSales) },
           { label: "Cash / POS Sales", value: formatCurrency(metrics.cashSales) },
         ].map((card) => (
-          <div key={card.label} className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-            <p className="text-xs font-medium text-[#728096]">{card.label}</p>
-            <p className="mt-2 tabular-nums text-2xl font-bold text-[#102A43]">{card.value}</p>
+          <div key={card.label} className="rounded-xl border border-line bg-surface p-5">
+            <p className="text-xs font-medium text-ink-muted">{card.label}</p>
+            <p className="mt-2 tabular-nums text-2xl font-bold text-heading">{card.value}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-8 rounded-xl border border-[#E2E8F0] bg-white p-6">
-        <h2 className="mb-4 text-base font-semibold text-[#102A43]">Revenue Channel Breakdown</h2>
+      <div className="mt-8 rounded-xl border border-line bg-surface p-6">
+        <h2 className="mb-4 text-base font-semibold text-heading">Revenue Channel Breakdown</h2>
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="name" tick={{ fill: "#728096", fontSize: 12 }} />
-              <YAxis tick={{ fill: "#728096", fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
+              <XAxis dataKey="name" tick={{ fill: "var(--ink-muted)", fontSize: 12 }} />
+              <YAxis tick={{ fill: "var(--ink-muted)", fontSize: 12 }} />
               <Tooltip
                 formatter={(val) => formatCurrency(Number(val))}
-                contentStyle={{ borderRadius: 8, border: "1px solid #E2E8F0" }}
+                contentStyle={{ borderRadius: 8, border: "1px solid var(--line)", background: "var(--surface)", color: "var(--ink)" }}
               />
-              <Bar dataKey="amount" fill="#2864A8" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="amount" fill="var(--accent)" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/Badge";
@@ -32,21 +32,21 @@ export default function CommunityGuidelinesPage() {
     },
   ];
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F9FC]">
+    <div className="flex min-h-screen flex-col bg-bg">
       <Navbar />
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-14 sm:px-6 lg:px-8">
         <Badge tone="blue" className="mb-3">Community Standards</Badge>
-        <h1 className="text-3xl font-semibold text-[#102A43] sm:text-4xl">Community Guidelines</h1>
-        <p className="mt-3 text-sm text-[#728096]">
+        <h1 className="page-title">Community Guidelines</h1>
+        <p className="mt-3 text-sm text-ink-muted">
           These guidelines help keep UPCYCLE calm, trustworthy, and welcoming for every member.
         </p>
         <div className="mt-8 space-y-4">
           {rules.map((r, i) => (
-            <div key={r.title} className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-              <h2 className="text-base font-semibold text-[#102A43]">
+            <div key={r.title} className="rounded-xl border border-line bg-surface p-5">
+              <h2 className="text-base font-semibold text-heading">
                 {i + 1}. {r.title}
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#263746]">{r.text}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink">{r.text}</p>
             </div>
           ))}
         </div>

@@ -4,7 +4,9 @@
 
 1. **Intake & Verification (`/admin/verification`)**
    - Receive deposited items matching the seller's Listing Code (`LST-*`).
-   - Record an independent 1–5 rating and mark whether you `Agree`, `Adjusted`, or `Disagree` with the seller's self-assessment.
+   - Check the item in person, tick the checklist, and give it your own 1–5 rating and condition. Buyers see both ratings.
+   - Requires `supabase/migrations/0008_in_person_ratings.sql`. You can't rate your own items.
+   - Hold or Reject sends the seller your note. Already-checked items can be re-rated from the Checked tab.
    - Approving automatically generates a unique `INV-*` code, QR tag, and publishes the listing.
 
 2. **Inventory & QR Labels (`/admin/inventory`)**

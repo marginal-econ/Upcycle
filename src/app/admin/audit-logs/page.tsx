@@ -25,11 +25,11 @@ export default function AdminAuditLogsPage() {
   }, []);
 
   return (
-    <DashboardShell title="Admin Console" subtitle="Audit Logs" items={ADMIN_NAV}>
-      <h1 className="mb-6 text-2xl font-semibold text-[#102A43]">Security & Financial Audit Logs</h1>
-      <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+    <DashboardShell title="Admin" subtitle="Audit Logs" items={ADMIN_NAV}>
+      <h1 className="page-title mb-6">Security & Financial Audit Logs</h1>
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-[#E2E8F0] bg-[#F7F9FC] text-xs uppercase text-[#728096]">
+          <thead className="border-b border-line bg-bg text-xs uppercase text-ink-muted">
             <tr>
               <th className="px-4 py-3">Timestamp</th>
               <th className="px-4 py-3">Action</th>
@@ -37,16 +37,16 @@ export default function AdminAuditLogsPage() {
               <th className="px-4 py-3">ID</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2E8F0]">
+          <tbody className="divide-y divide-line">
             {logs.length === 0 ? (
-              <tr><td colSpan={4} className="px-4 py-8 text-center text-[#728096]">No audit events logged yet.</td></tr>
+              <tr><td colSpan={4} className="px-4 py-8 text-center text-ink-muted">No audit events logged yet.</td></tr>
             ) : (
               logs.map((l) => (
                 <tr key={l.id}>
-                  <td className="px-4 py-3 text-xs text-[#728096]">{formatDateTime(l.created_at)}</td>
-                  <td className="px-4 py-3 font-medium text-[#102A43]">{l.action}</td>
+                  <td className="px-4 py-3 text-xs text-ink-muted">{formatDateTime(l.created_at)}</td>
+                  <td className="px-4 py-3 font-medium text-heading">{l.action}</td>
                   <td className="px-4 py-3 text-xs">{l.entity_type}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-[#728096]">{l.entity_id || "—"}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-ink-muted">{l.entity_id || "—"}</td>
                 </tr>
               ))
             )}

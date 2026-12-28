@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Bell, Check } from "lucide-react";
 import { DashboardShell } from "@/components/layout/DashboardShell";
-import { BUYER_NAV } from "@/app/buyer/page";
+import { BUYER_NAV } from "@/components/layout/nav";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 import { formatDateTime } from "@/lib/utils";
@@ -47,11 +47,11 @@ export default function NotificationsPage() {
   };
 
   return (
-    <DashboardShell title="Buyer Portal" subtitle="Notifications" items={BUYER_NAV}>
-      <h1 className="mb-6 text-2xl font-semibold text-[#102A43]">Notifications</h1>
+    <DashboardShell title="Buying" subtitle="Notifications" items={BUYER_NAV}>
+      <h1 className="page-title mb-6">Notifications</h1>
       {items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-white p-10 text-center text-sm text-[#728096]">
-          <Bell className="mx-auto mb-2 h-6 w-6 text-[#6E91B8]" />
+        <div className="rounded-xl border border-dashed border-line bg-surface p-10 text-center text-sm text-ink-muted">
+          <Bell className="mx-auto mb-2 h-6 w-6 text-muted-blue" />
           You&apos;re all caught up!
         </div>
       ) : (
@@ -60,13 +60,13 @@ export default function NotificationsPage() {
             <div
               key={n.id}
               className={`flex items-start justify-between gap-4 rounded-xl border p-4 ${
-                n.is_read ? "border-[#E2E8F0] bg-white" : "border-[#DCEAF7] bg-[#F1F6FB]"
+                n.is_read ? "border-line bg-surface" : "border-powder bg-ice"
               }`}
             >
               <div>
-                <p className="text-sm font-semibold text-[#102A43]">{n.title}</p>
-                <p className="mt-1 text-xs text-[#263746]">{n.body}</p>
-                <p className="mt-1.5 text-[11px] text-[#728096]">{formatDateTime(n.created_at)}</p>
+                <p className="text-sm font-semibold text-heading">{n.title}</p>
+                <p className="mt-1 text-xs text-ink">{n.body}</p>
+                <p className="mt-1.5 text-[11px] text-ink-muted">{formatDateTime(n.created_at)}</p>
               </div>
               {!n.is_read && (
                 <Button variant="ghost" size="sm" onClick={() => markRead(n.id)}>

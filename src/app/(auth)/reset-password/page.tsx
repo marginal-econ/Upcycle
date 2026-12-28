@@ -31,12 +31,12 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F9FC] px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-bg px-4 py-12">
       <Link href="/" className="mb-8">
         <Logo variant="dark" size={36} />
       </Link>
-      <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-xs">
-        <h1 className="text-2xl font-semibold text-[#102A43]">Choose a new password</h1>
+      <div className="w-full max-w-md rounded-xl border border-line bg-surface p-8 shadow-xs">
+        <h1 className="page-title">Choose a new password</h1>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <input
             type="password"
@@ -45,9 +45,9 @@ export default function ResetPasswordPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="New password (min. 8 characters)"
-            className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-3 text-sm focus:border-[#2864A8] focus:bg-white focus:outline-none"
+            className="field"
           />
-          <Button type="submit" variant="navy" size="lg" className="w-full" isLoading={loading}>
+          <Button type="submit" variant="primary" size="lg" className="w-full" isLoading={loading}>
             Update password
           </Button>
         </form>
