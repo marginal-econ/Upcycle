@@ -140,7 +140,7 @@ export function ProductPurchasePanel({
 
       <dl className="mt-6 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 text-sm">
         <dt className="text-ink-muted">Collection</dt>
-        <dd className="text-ink">Thrift room, AS 1, IGCSE High School Block, Third Floor. Monday to Friday, 9:00 AM to 2:30 PM.</dd>
+        <dd className="text-ink">AS 1, IGCSE High School Block, Third Floor. Mon–Fri during snack break (10:10–10:30 AM) &amp; lunch (1:10–1:50 PM).</dd>
         <dt className="text-ink-muted">Reserving</dt>
         <dd className="text-ink">We hold it for 48 hours so you can see it before you pay.</dd>
         <dt className="text-ink-muted">Returns</dt>
