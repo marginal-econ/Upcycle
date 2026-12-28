@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { ArrowLeft, Check, Clock3, Search, ShieldCheck, XCircle } from "lucide-react";
+import { ArrowLeft, Check, Clock3, Search, ShieldCheck, Trash2, XCircle } from "lucide-react";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { ADMIN_NAV } from "@/components/admin/AdminNav";
 import { useAuth } from "@/components/providers/AuthProvider";
@@ -29,7 +29,7 @@ const CHECKS = [
 type Outcome = "approve" | "reject" | "hold";
 
 export default function AdminVerificationPage() {
-  const { user, canVerify, roles, loading: authLoading } = useAuth();
+  const { user, canVerify, isAdmin, roles, loading: authLoading } = useAuth();
   const [items, setItems] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<"todo" | "done">("todo");
@@ -141,6 +141,7 @@ export default function AdminVerificationPage() {
               <RatingForm
                 key={selected.id}
                 product={selected}
+                isAdmin={isAdmin}
                 isOwnItem={selected.seller_id === user?.id && !roles.includes("super_admin")}
                 onBack={() => setSelectedId(null)}
                 onSaved={() => {
@@ -160,7 +161,7 @@ export default function AdminVerificationPage() {
   );
 }
 
-function RatingForm({ product, isOwnItem, onBack, onSaved }: { product: Product; isOwnItem: boolean; onBack: () => void; onSaved: () => void }) {
+function RatingForm({ product, isAdmin, isOwnItem, onBack, onSaved }: { product: Product; isAdmin: boolean; isOwnItem: boolean; onBack: () => void; onSaved: () => void }) {
   // Start blank on purpose: our rating shouldn't be nudged by the seller's.
   const [rating, setRating] = useState(0);
   const [condition, setCondition] = useState<ConditionDeclared | "">("");
@@ -168,7 +169,30 @@ function RatingForm({ product, isOwnItem, onBack, onSaved }: { product: Product;
   const [defects, setDefects] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
   const [internalNotes, setInternalNotes] = useState("");
-  const [busy, setBusy] = useState<Outcome | null>(null);
+  const [busy, setBusy] = useState<Outcome | "delete" | null>(null);
+
+  const handleDelete = async () => {
+    if (!window.confirm(`Permanently delete "${product.title}" (${product.listing_code})? This cannot be undone.`)) {
+      return;
+    }
+    setBusy("delete");
+    try {
+      const { error } = await createClient()
+        .from("upscycle_products")
+        .delete()
+        .eq("id", product.id);
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+      toast.success(`Deleted ${product.listing_code}`);
+      onSaved();
+    } catch {
+      toast.error("Couldn't delete the product. Check your connection and try again.");
+    } finally {
+      setBusy(null);
+    }
+  };
 
   const images = [...(product.images || [])].sort((a, b) => a.sort_order - b.sort_order);
   const remaining = CHECKS.filter(([k]) => !checks[k]).length;
@@ -230,8 +254,25 @@ function RatingForm({ product, isOwnItem, onBack, onSaved }: { product: Product;
       <div className="grid gap-6 md:grid-cols-[15rem_minmax(0,1fr)]">
         <ProductGallery images={images.map((i) => ({ id: i.id, url: i.public_url }))} title={product.title} />
         <div className="min-w-0">
-          <p className="font-mono text-xs text-ink-muted">{product.listing_code}</p>
-          <h2 className="mt-1 text-xl font-semibold text-heading">{product.title}</h2>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="font-mono text-xs text-ink-muted">{product.listing_code}</p>
+              <h2 className="mt-1 text-xl font-semibold text-heading">{product.title}</h2>
+            </div>
+            {isAdmin && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                isLoading={busy === "delete"}
+                disabled={busy !== null}
+                onClick={handleDelete}
+                className="shrink-0 border-danger/40 text-danger hover:bg-danger-bg"
+              >
+                <Trash2 className="h-4 w-4" /> Delete
+              </Button>
+            )}
+          </div>
           <p className="mt-1 text-sm text-ink-muted">Seller wants {formatCurrency(product.asking_price)}</p>
           <div className="mt-4 rounded-lg bg-ice p-4">
             <h3 className="font-sans text-sm font-semibold tracking-normal text-heading">What the seller says</h3>
