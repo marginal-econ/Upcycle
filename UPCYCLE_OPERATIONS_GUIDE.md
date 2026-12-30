@@ -1,6 +1,6 @@
 # UPCYCLE — Final Proposal for Principal Approval
 
-**Platform:** `https://upcycle.marginal-econ.workers.dev`  
+**Platform:** `https://upcycle-2-0.marginal-econ.workers.dev`  
 **Eligibility:** CS Academy Community — **Students (Grade 6 onwards), Teachers & School Members**  
 **Tagline:** *Your stuff deserves a second chapter.*  
 **Social Impact:** A portion of net platform proceeds supports a **non-profit** cause.

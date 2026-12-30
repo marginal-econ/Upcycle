@@ -2,7 +2,7 @@
 -- UPCYCLE — MIGRATION 0007: FULL SUPER ADMIN & SALES OPERATOR SETUP
 --
 -- SECURITY: Never store admin passwords in Git or source code!
--- Step 1: Register your admin account via https://upcycle.marginal-econ.workers.dev/register
+-- Step 1: Register your admin account via https://upcycle-2-0.marginal-econ.workers.dev/register
 --         (or create it in Supabase Dashboard → Authentication → Users → Add User).
 -- Step 2: Replace 'YOUR_ADMIN_EMAIL@EXAMPLE.COM' below with your email and run.
 --

@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "upcycle",
+  "name": "upcycle-2-0",
   "account_id": "92f9a225db30843e51f045549a55017a",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
