@@ -23,6 +23,7 @@ interface ProfileMini {
   id: string;
   full_name: string;
   email: string;
+  student_identifier: string | null;
 }
 
 export default function AdminSettlementsPage() {
@@ -40,7 +41,7 @@ export default function AdminSettlementsPage() {
         .order("created_at", { ascending: false }),
       supabase
         .from("upscycle_profiles")
-        .select("id, full_name, email"),
+        .select("id, full_name, email, student_identifier"),
     ]).then(([setRes, profRes]) => {
       setRows((setRes.data || []) as SettlementRow[]);
       const map: Record<string, ProfileMini> = {};
@@ -83,6 +84,9 @@ export default function AdminSettlementsPage() {
                       {s ? (
                         <>
                           <div className="font-medium text-heading">{s.full_name}</div>
+                          {s.student_identifier && (
+                            <div className="font-mono text-[11px] font-semibold text-accent">{s.student_identifier}</div>
+                          )}
                           <div className="text-ink-muted">{s.email}</div>
                         </>
                       ) : (

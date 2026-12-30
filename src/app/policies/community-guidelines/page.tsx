@@ -11,6 +11,10 @@ export const metadata = {
 export default function CommunityGuidelinesPage() {
   const rules = [
     {
+      title: "Bring Your Physical School ID (INCSAI)",
+      text: "Every member must register with their exact ID name and valid School ID starting with INCSAI (e.g. INCSAI005609). You must present your physical School ID card at the thrift store for every drop-off, pickup, reservation, and payout.",
+    },
+    {
       title: "Be Honest in Descriptions & Ratings",
       text: "Photograph actual items clearly under good lighting, disclose scratches or missing parts, and select the 1–5 self-rating that best reflects real condition.",
     },

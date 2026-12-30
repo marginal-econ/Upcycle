@@ -25,7 +25,7 @@ function DepositContent() {
                 <span className="font-mono font-bold">{listingCode}</span>
               </p>
               <p className="mt-1">
-                Save this code and mention it when you drop off your item so it can be verified and tagged. Your identity stays private and is never shown to buyers.
+                Save this code and bring your <strong>physical School ID card (INCSAI…)</strong> when you drop off your item so it can be verified and tagged. Your identity stays private and is never shown to buyers.
               </p>
             </div>
           </div>

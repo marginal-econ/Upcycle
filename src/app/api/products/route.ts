@@ -125,12 +125,13 @@ export async function POST(req: NextRequest) {
   const input = parsed.data;
   const userId = authData.user.id;
 
-  // Ensure profile exists
+  // Ensure profile exists (sync School ID & name from auth metadata)
   await supabase.from("upscycle_profiles").upsert(
     {
       id: userId,
       email: authData.user.email || "",
       full_name: (authData.user.user_metadata?.full_name as string) || authData.user.email?.split("@")[0] || "Member",
+      student_identifier: (authData.user.user_metadata?.student_identifier as string) || null,
     },
     { onConflict: "id" }
   );

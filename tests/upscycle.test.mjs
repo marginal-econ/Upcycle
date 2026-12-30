@@ -78,3 +78,12 @@ test("₹6,000 online-only payment rule allows <= ₹6,000 in-person and blocks 
   assert.equal(isOnlineOnly(calculatePriceBreakdown(5500, 10).buyer_total), true); // ₹6,050 online only
   assert.equal(isOnlineOnly(calculatePriceBreakdown(10000, 10).buyer_total), true); // ₹11,000 online only
 });
+
+test("School ID validation requires INCSAI prefix followed by digits", () => {
+  const valid = (id) => /^INCSAI\d{4,10}$/.test(String(id || "").trim().toUpperCase());
+  assert.equal(valid("INCSAI005609"), true);
+  assert.equal(valid("incsai005609"), true);
+  assert.equal(valid("ABC123456"), false);
+  assert.equal(valid("INCSAI"), false);
+  assert.equal(valid(""), false);
+});

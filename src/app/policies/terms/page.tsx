@@ -15,8 +15,8 @@ const SECTIONS = [
     body: "By registering or transacting on UPCYCLE, you agree to these Terms & Conditions. UPCYCLE is founded and run by Saikrish Karthikeyan (Founder & CEO).",
   },
   {
-    title: "2. Community Eligibility & Accounts",
-    body: "Access is restricted to eligible community members. You are responsible for safeguarding your account credentials and accurately declaring minor status where applicable.",
+    title: "2. Community Eligibility, School ID & Accounts",
+    body: "Access is restricted to CS Academy community members (Grade 6 onwards, teachers, and school staff). Registration requires your email, exact full name matching your School ID card, and a valid School/Student ID number starting with INCSAI (e.g. INCSAI005609). Your physical School ID card must be presented and verified in store for every drop-off, pickup, payment, and payout.",
   },
   {
     title: "3. Listing Standards & Ownership Declaration",

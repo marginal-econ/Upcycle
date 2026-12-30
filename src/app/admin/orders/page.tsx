@@ -13,6 +13,7 @@ interface ProfileMini {
   id: string;
   full_name: string;
   email: string;
+  student_identifier: string | null;
 }
 
 export default function AdminOrdersPage() {
@@ -30,7 +31,7 @@ export default function AdminOrdersPage() {
         .order("created_at", { ascending: false }),
       supabase
         .from("upscycle_profiles")
-        .select("id, full_name, email"),
+        .select("id, full_name, email, student_identifier"),
     ]).then(([ordRes, profRes]) => {
       setOrders((ordRes.data || []) as Order[]);
       const map: Record<string, ProfileMini> = {};
@@ -107,6 +108,9 @@ export default function AdminOrdersPage() {
                       {buyer ? (
                         <>
                           <div className="font-medium text-heading">{buyer.full_name}</div>
+                          {buyer.student_identifier && (
+                            <div className="font-mono text-[11px] font-semibold text-accent">{buyer.student_identifier}</div>
+                          )}
                           <div className="text-ink-muted">{buyer.email}</div>
                         </>
                       ) : (
@@ -119,6 +123,9 @@ export default function AdminOrdersPage() {
                         return s ? (
                           <div key={sid}>
                             <div className="font-medium text-heading">{s.full_name}</div>
+                            {s.student_identifier && (
+                              <div className="font-mono text-[11px] font-semibold text-accent">{s.student_identifier}</div>
+                            )}
                             <div className="text-ink-muted">{s.email}</div>
                           </div>
                         ) : (

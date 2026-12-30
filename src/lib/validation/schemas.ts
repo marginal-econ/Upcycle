@@ -14,7 +14,13 @@ export const registerSchema = z.object({
   email: z.string().email("Enter a valid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
   grade_or_department: z.string().trim().max(80).optional(),
-  student_identifier: z.string().trim().max(60).optional(),
+  student_identifier: z
+    .string()
+    .trim()
+    .transform((v) => v.toUpperCase())
+    .refine((v) => /^INCSAI\d{4,10}$/.test(v), {
+      message: "Enter a valid School ID starting with INCSAI (e.g. INCSAI005609)",
+    }),
   is_minor: z.boolean().default(true),
   guardian_name: z.string().trim().max(120).optional(),
   guardian_email: z.string().email("Enter a valid guardian email").optional().or(z.literal("")),

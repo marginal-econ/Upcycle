@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/client";
 export default function RegisterPage() {
   const router = useRouter();
   const [fullName, setFullName] = useState("");
+  const [studentId, setStudentId] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [grade, setGrade] = useState("");
@@ -20,6 +21,16 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanName = fullName.trim();
+    const cleanId = studentId.trim().toUpperCase();
+    if (cleanName.length < 2) {
+      toast.error("Enter your full name exactly as it appears on your School ID.");
+      return;
+    }
+    if (!/^INCSAI\d{4,10}$/.test(cleanId)) {
+      toast.error("Enter a valid School ID starting with INCSAI (e.g. INCSAI005609).");
+      return;
+    }
     if (password.length < 8) {
       toast.error("Password must be at least 8 characters.");
       return;
@@ -27,20 +38,38 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signUp({
-        email,
+      const { data: signUpData, error } = await supabase.auth.signUp({
+        email: email.trim(),
         password,
         options: {
           data: {
-            full_name: fullName,
-            grade_or_department: grade,
+            full_name: cleanName,
+            student_identifier: cleanId,
+            grade_or_department: grade.trim(),
             is_minor: isMinor,
-            guardian_email: isMinor ? guardianEmail : null,
+            guardian_email: isMinor ? guardianEmail.trim() : null,
           },
         },
       });
       if (error) {
         toast.error(error.message);
+        return;
+      }
+      // Persist ID immediately when a session is active (e.g. email confirm disabled)
+      if (signUpData.user && signUpData.session) {
+        await supabase.from("upscycle_profiles").upsert(
+          {
+            id: signUpData.user.id,
+            email: email.trim(),
+            full_name: cleanName,
+            student_identifier: cleanId,
+            grade_or_department: grade.trim() || null,
+            is_minor: isMinor,
+          },
+          { onConflict: "id" }
+        );
+        toast.success("Account created! Your School ID will be verified in store on your first transaction.");
+        router.push("/marketplace");
         return;
       }
       toast.success("Account created! Check your email to verify, then sign in.");
@@ -60,22 +89,39 @@ export default function RegisterPage() {
       <div className="w-full max-w-md rounded-xl border border-line bg-surface p-8 shadow-xs">
         <h1 className="page-title">Join UPCYCLE</h1>
         <p className="mt-1 text-sm text-ink-muted">
-          Create your community member profile to buy, reserve, and sell.
+          CS Academy members only (Grade 6+, teachers &amp; staff). Your physical School ID is verified in store for all transactions.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label htmlFor="fullName" className="field-label">
-              Full name
+              Full name (exact name on School ID) *
             </label>
             <input
               id="fullName"
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              placeholder="Aarav Mehta"
+              placeholder="Saikrish Karthikeyan"
               className="field"
             />
+          </div>
+          <div>
+            <label htmlFor="studentId" className="field-label">
+              School / Student ID Number *
+            </label>
+            <input
+              id="studentId"
+              required
+              value={studentId}
+              onChange={(e) => setStudentId(e.target.value.toUpperCase())}
+              placeholder="INCSAI005609"
+              className="field font-mono uppercase"
+              autoCapitalize="characters"
+            />
+            <p className="mt-1 text-xs text-ink-muted">
+              Must start with <strong>INCSAI</strong> (e.g. <code>INCSAI005609</code>). Checked physically at the thrift store.
+            </p>
           </div>
           <div>
             <label htmlFor="email" className="field-label">

@@ -52,7 +52,7 @@ export default function BuyerReservationsPage() {
     <DashboardShell title="Buying" subtitle="Reservations" items={BUYER_NAV}>
       <h1 className="page-title mb-2">My Reservations</h1>
       <p className="mb-6 text-sm text-ink-muted">
-        Bring your Reservation ID to the thrift room (AS 1, IGCSE High School Block, Third Floor) before expiry to inspect and pay in person.
+        Bring your Reservation ID and your <strong>physical School ID card (INCSAI…)</strong> to the thrift store during breaks (10:10–10:30 AM or 1:10–1:50 PM) before expiry to inspect and pay in person.
       </p>
 
       {reservations.length === 0 ? (
