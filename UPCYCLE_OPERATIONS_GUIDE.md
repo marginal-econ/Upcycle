@@ -1,141 +1,118 @@
-# UPCYCLE — Final Operations Guide & Principal Briefing Template
+# UPCYCLE — Final Proposal for Principal Approval
 
 **Platform:** `https://upcycle.marginal-econ.workers.dev`  
-**Audience:** CS Academy Community — **Students (Grade 6 onwards), Teachers & School Members**  
+**Eligibility:** CS Academy Community — **Students (Grade 6 onwards), Teachers & School Members**  
 **Tagline:** *Your stuff deserves a second chapter.*  
-**Social Impact:** A portion of net proceeds supports a **non-profit** cause.
+**Social Impact:** A portion of net platform proceeds supports a **non-profit** cause.
 
 ---
 
-## 1. Overview (30-Second Summary)
+## 1. Executive Summary
 
-**UPCYCLE** is a safe, verified second-hand campus marketplace designed to reduce waste and make school essentials more affordable. Members can list and buy **any legal, school-appropriate item** — textbooks, calculators, stationery, uniforms, bags, sports gear, gadgets, novels, music gear, games, desk items, and more.
+**UPCYCLE** is a safe, verified second-hand campus marketplace created for CS Academy. Instead of letting usable textbooks, calculators, stationery, uniforms, bags, sports gear, gadgets, novels, music gear, games, and desk items go to waste, community members can list them online and buy or sell safely on campus.
 
-- **Zero class disruption:** All drop-offs, checks, payments, and collections happen **strictly during breaks** (organised by grade).
-- **Physically verified:** Appointed in-charges inspect every item before it goes live.
-- **Anonymous sellers:** Seller names and contact details are **never shown publicly** or on tags, preventing bypassing and protecting student privacy.
-- **Fair pricing:** Sellers receive **100%** of their asking price. Buyers pay a transparent **8%–10% platform fee** (8% on textbooks & novels, 10% on most other categories).
-
----
-
-## 2. Operating Hours & Grade-Wise Schedule
-
-**Location:** Thrift Store — AS 1, IGCSE High School Block, Third Floor  
-**Hours (Mon–Fri — Breaks Only):**
-- **Snack Break (optional quick drop-offs):** `10:10 AM – 10:30 AM`
-- **Lunch Break (main desk — drop-offs, checks & pickups):** `1:10 PM – 1:50 PM`
-
-**Suggested Grade-Wise Rotation (prevents crowding):**
-
-| Day | Primary Group |
-| --- | --- |
-| **Monday** | Grades 6 & 7 |
-| **Tuesday** | Grades 8 & 9 |
-| **Wednesday** | Grade 10 |
-| **Thursday** | Grades 11 & 12 |
-| **Friday** | Teachers, Staff & Catch-up Pickups |
+- **Zero class disruption:** All drop-offs, checks, payments, and collections happen **strictly during breaks** at the thrift store.
+- **Physically verified:** Appointed in-charges inspect every item before it is allowed to go live.
+- **Anonymous & safe:** Seller names, emails, and phone numbers are **never shown publicly** or on tags — protecting privacy and preventing bypassing.
+- **Fair model:** Sellers keep **100%** of their asking price. Buyers pay a transparent **8%–10% platform fee** (8% on textbooks & novels, 10% on most other categories).
 
 ---
 
-## 3. End-to-End Process (Step by Step)
+## 2. Operating Location & Hours
 
-### Step 1: Seller Lists Item Online
-1. Seller creates an account and signs in at `/seller/listings/new`.
-2. Uploads **real photos**, enters title, category (**12 categories including Other Legal Items**), description, condition, defects, accessories, and honest **1–5 self-rating**.
-3. Enters asking price — live calculator shows exact buyer total (asking price + fee).
-4. Confirms **ownership declaration** and **drop-off commitment**.
-5. Receives a unique listing reference code (e.g., **`LST-8F2K9A`**).
-
-### Step 2: Physical Drop-Off & Verification (Appointed In-Charges)
-1. Seller brings the item to the **thrift store during their break slot** and gives the **`LST-*`** code.
-2. An **appointed in-charge** opens `/admin/verification` and completes the **6-point checklist**:
-   - Item is present and matches the listing
-   - Photos show this exact item
-   - Description is accurate
-   - Condition and wear checked
-   - Functionality tested (or nothing to test)
-   - Listed accessories included
-3. In-charge assigns an **independent 1–5 UPCYCLE rating** (displayed *separately* from the seller's rating).
-4. If approved, the item goes **live** immediately and receives a unique stock ID (e.g., **`INV-4C91A2B7`**). If rejected/held, the seller is notified why and collects it on the next break.
-
-### Step 3: Item Tagging (Phased Rollout)
-- **Phase 1 — Launch (Now, ₹0 Printer Cost):**  
-  Appointed in-charges write the **`INV-*` stock code** and **`LST-*` listing code** clearly on a **paper/string tag** and attach it to the item (or its bag/envelope). **No seller name is written on the tag.**
-- **Phase 2 — Scale (Later, Once Volume Grows):**  
-  Add a compact **thermal label printer** to print scannable **QR code stickers** (`UPCYCLE:INV-*:LST-*`) directly from `/admin/inventory` for instant phone-camera lookup.
-
-### Step 4: Buying & Pickup
-- **Items ≤ ₹6,000:** Buyer taps **Reserve and pay in person** (48-hour exclusive hold) and receives a **`RES-*`** code.
-  - Database row locks prevent double-reservation and double-selling.
-  - Buyer visits the thrift store during their break slot, inspects the item, pays via **cash or UPI**, and receives it.
-- **Items > ₹6,000:** **Online payment is compulsory** *(high-value safety rule)*.
-- **Online Payments Status (Razorpay):** Currently **paused / under maintenance** while in-person break sales launch. Once Razorpay live credentials are activated, online checkout will settle directly into the centralized account.
-
-### Step 5: Digital POS, Reconciliation & Seller Payout
-1. In-charge opens `/admin/pos`, records the sale (Cash / UPI / Card), and confirms change calculation.
-2. Item status locks automatically to **`sold`**.
-3. Every sale is recorded with an **immutable commission snapshot** (order #, buyer, seller, listing, fee %, fee amount, net payable) visible **only to authorised admins** (`/admin/orders`).
-4. Daily cash is reconciled in `/admin/cash-reconciliation`.
-5. Sellers receive **100% of their asking price**; payouts are tracked in `/admin/settlements`.
+- **Location:** Thrift Store — AS 1, IGCSE High School Block, Third Floor
+- **Days:** Monday to Friday (**breaks only — no class time used**)
+  - **Snack Break (quick drop-offs):** `10:10 AM – 10:30 AM`
+  - **Lunch Break (main desk — drop-offs, verification & pickups):** `1:10 PM – 1:50 PM`
 
 ---
 
-## 4. Roles, Accounts & Privacy Controls
+## 3. How the Platform Works (End-to-End)
 
-| Role | Access Level |
-| --- | --- |
-| **Founder / Super Admin (HQ)** | Full access to `/admin`, all schools, orders, commissions, settlements, audit logs, and platform settings. |
-| **Appointed In-Charges (Operators)** | Scoped access to verify items (`/admin/verification`), tag inventory, and record break-desk sales (`/admin/pos`). **No access to global exports or payout accounts.** |
-| **Sellers (Grade 6+, Teachers, Staff)** | List items, track own listings & earnings only. |
-| **Buyers (Grade 6+, Teachers, Staff)** | Browse, search, reserve (≤ ₹6,000), view own purchases only. |
+### Step 1: Online Listing (`LST-*`)
+- Seller signs in at `/seller/listings/new`, uploads real photos, selects a category (**12 categories including Other Legal Items**), writes a clear description, discloses any flaws, enters an honest **1–5 self-rating**, and sets their asking price.
+- The live calculator shows the exact buyer total (asking price + platform fee).
+- Seller confirms an **ownership declaration** and receives a unique listing code (e.g., **`LST-8F2K9A`**).
 
-**Privacy & Anti-Bypass Safeguards:**
-- **No public student directory:** Emails, phone numbers, and member lists are never exposed.
-- **Seller anonymity:** `seller_id` is blocked at the database level (`401` for anonymous callers) and stripped from all public API responses and pages.
-- **Prohibited-item filtering:** Unsafe/banned items are blocked or flagged automatically during listing.
+### Step 2: Break-Time Hand-Off & Physical Verification
+- Seller drops the item off at the **thrift store during breaks** and quotes their **`LST-*`** code.
+- **Appointed in-charges** complete a **6-point check** on `/admin/verification`:
+  1. Item is physically present and matches the listing
+  2. Photos match this exact item
+  3. Description is accurate
+  4. Wear, scratches, and flaws are inspected
+  5. Functionality works (or nothing to test)
+  6. All listed accessories are included
+- The in-charge records an **independent 1–5 UPCYCLE rating** (shown *separately* from the seller's rating).
+- Approved items go **live** immediately with a unique stock ID (e.g., **`INV-4C91A2B7`**). Rejected or held items are returned during the next break with a clear reason.
+
+### Step 3: Tagging Plan (Phased)
+- **Phase 1 — Launch (Now, ₹0 printer cost):** Appointed in-charges write the **`INV-*` stock code** and **`LST-*` listing code** clearly on a **manual paper tag** attached to the item. **No seller name is ever written on the tag.**
+- **Phase 2 — Scale (Later):** Purchase a compact **thermal label printer** to print scannable **QR code stickers** (`UPCYCLE:INV-*:LST-*`) directly from `/admin/inventory` for instant scanning.
+
+### Step 4: Reservation, Payment & Pickup
+- **Items ≤ ₹6,000:** Buyer taps **Reserve and pay in person** (exclusive **48-hour hold**) and receives a **`RES-*`** code. Row-level database locks prevent double-reservation and double-selling. Buyer inspects the item at the thrift store during breaks and pays via **cash or UPI**.
+- **Items > ₹6,000:** **Online payment is compulsory** *(high-value safety rule — no large cash carried on campus)*.
+- **Online Payments (Razorpay):** Temporarily marked **under maintenance** for launch while in-person break sales begin. Once live credentials are activated, online payments settle centrally.
+
+### Step 5: Digital POS, Reconciliation & Payouts
+- Appointed in-charges record every sale in `/admin/pos` (Cash / UPI / Card), automatically calculating change and locking the item as **`sold`**.
+- Every transaction stores an **immutable commission snapshot** (order #, buyer, seller, listing, fee %, fee amount, net payable) visible **only to authorised admins** (`/admin/orders`).
+- Daily cash is tracked in `/admin/cash-reconciliation`; sellers receive **100% of their asking price** via `/admin/settlements`.
 
 ---
 
-## 5. Transparent Operating Budget (Pilot → Scale)
+## 4. Roles, Account Ownership & Safety
 
-| Item | Launch / Pilot (Now) | Scaled (Paid Upgrades) |
+- **Founder / Super Admin (Central HQ):** Controls the website, database (Supabase), hosting (Cloudflare), GitHub code, global reports, pricing rules, and payouts.
+- **Appointed In-Charges (Break-Desk Operators):** Scoped access strictly to verify items (`/admin/verification`), attach tags, and record sales (`/admin/pos`) — **no access to global exports or payout accounts**.
+- **Privacy Protection:** No public student directory; `seller_id` is blocked at the database level (`401` for anonymous callers) and stripped from all public APIs/pages.
+- **Prohibited Items:** Unsafe or banned items are automatically blocked or flagged during listing.
+- **Minor Safety:** Signup supports minor status and optional parent/guardian email.
+
+---
+
+## 5. Estimated Revenue & Profit (1,500–2,000 Students)
+
+*Based on ~10% average buyer fee and ~₹300–₹800/mo in pilot supplies (hosting & database start at ₹0 on free tiers):*
+
+| Scenario | Monthly Buyers | Avg Order | Monthly Sales (GMV) | Fee Revenue (10%) | **Est. Net Profit / Month** *(after supplies & 20% helper cut)* | **Est. Yearly Profit** |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Conservative (Early Pilot)** | ~3% (45–60) | ₹600 | ₹27,000 – ₹36,000 | ₹2,700 – ₹3,600 | **₹1,760 – ₹2,380** | **₹21K – ₹29K/yr** |
+| **Realistic (Steady)** | ~7% (105–140) | ₹750 | ₹78,750 – ₹1,05,000 | ₹7,875 – ₹10,500 | **₹5,700 – ₹7,800** | **₹68K – ₹94K/yr** |
+| **Strong (Peak / Exam Term)** | ~12% (180–240) | ₹900 | ₹1,62,000 – ₹2,16,000 | ₹16,200 – ₹21,600 | **₹12,160 – ₹16,480** | **₹1.46L – ₹1.98L/yr** |
+
+*(Running solo without a 20% helper cut increases net profit accordingly. A portion of net proceeds — e.g., **10%–20%** — goes directly to a school-endorsed **non-profit**.)*
+
+---
+
+## 6. Transparent Operating Costs
+
+| Expense | Pilot (Now) | Scaled (Later) |
 | --- | --- | --- |
 | Hosting (Cloudflare Workers) | ₹0 (Free tier) | ~₹420/mo (`$5/mo`) |
 | Database & Auth (Supabase) | ₹0 (Free tier) | ~₹2,100/mo (`$25/mo` Pro) |
-| Tags, stickers, folders, noticeboard flyers | ~₹300–₹800/mo | ~₹500–₹1,200/mo |
-| Thermal QR Label Printer (Phase 2, optional) | ₹0 (manual tags for now) | ~₹2,500–₹4,000 one-time |
+| Tags, folders, flyers, stationery | ~₹300–₹800/mo | ~₹500–₹1,200/mo |
+| Thermal QR Label Printer (Phase 2) | ₹0 (manual tags now) | ~₹2,500–₹4,000 one-time |
 | Custom domain (optional) | ₹0 (`.workers.dev`) | ~₹800–₹1,200/yr |
-| Payment gateway (Razorpay, once live) | ₹0 (paused) | ~2% per online order |
-
-*Self-sustaining model:* The **8%–10% buyer fee** funds physical supplies, small incentives for appointed break-desk in-charges, future printer/infra upgrades, and **non-profit contributions**.
+| Payment gateway (Razorpay, when live) | ₹0 (paused) | ~2% per online order |
 
 ---
 
-## 6. Common Questions & Answers (Principal & Parent FAQ)
+## 7. Frequently Asked Questions (FAQ)
 
-**1. Will this disturb classes or cause hallway crowding?**  
-No. All hand-offs happen **strictly during breaks** (primarily lunch `1:10–1:50 PM`), rotated **by grade**, and run by appointed in-charges.
+- **Will it disturb classes?** No — all hand-offs and pickups happen strictly during **snack and lunch breaks** at the thrift store.
+- **Is it safe for Grade 6 students?** Yes — no student emails, phone numbers, or seller names are ever shown publicly, and guardian email is supported at signup.
+- **What if an item is broken or misrepresented?** Every seller declares ownership, every item passes a 6-point physical check, and buyers inspect the item and see both seller & UPCYCLE ratings.
+- **Why can’t students bypass the platform?** Seller identities are never revealed on the site or on written tags.
+- **How are tags done without a printer?** Phase 1 uses neatly written paper tags with `INV-*` / `LST-*` codes (₹0 extra cost); Phase 2 upgrades to printed QR stickers.
+- **How is money tracked?** Every sale creates a digital receipt, commission snapshot, and cash reconciliation entry in the admin dashboard.
+- **What if an item doesn’t sell?** Sellers collect it back during break hours or remove/update the listing anytime.
+- **Who chooses the non-profit?** We welcome the school’s guidance to endorse or recommend the beneficiary non-profit.
+- **What happens after graduation?** Built on standard cloud tools (Next.js, Supabase, Cloudflare, GitHub) with role-based access for seamless handover to future appointed student teams or a faculty advisor.
 
-**2. Is it safe for Grade 6 students?**  
-Yes. Signup supports minor status and optional parent/guardian email. No personal phone numbers, emails, or student directories are ever public.
+---
 
-**3. What if someone tries to sell something broken, fake, or not theirs?**  
-Sellers sign an ownership declaration before listing, every item passes a 6-point physical check by appointed in-charges, and buyers inspect the item **and** see both the seller's rating and UPCYCLE's independent rating.
+## 8. Proposal Request
 
-**4. Why can't students just deal directly with each other?**  
-Seller names are never shown on the site or on written tags. All hand-offs go through the thrift store so quality, safety, and payment protection stay guaranteed.
-
-**5. How are tags handled without buying a printer right away?**  
-At launch, appointed in-charges write the unique **`INV-*` / `LST-*` codes** neatly on paper tags (₹0 extra cost). Once sales volume grows, we upgrade to a thermal printer for scannable **QR code stickers**.
-
-**6. How does money stay transparent?**  
-Every sale creates a permanent digital order record in `/admin/orders` and cash ledger in `/admin/cash-reconciliation` showing the exact item price, buyer fee, and seller payable. Online orders above ₹6,000 require Razorpay once live (no large cash carried on campus).
-
-**7. What if an item doesn't sell?**  
-Sellers can pick up unsold items during their break slot or adjust/remove their listing anytime.
-
-**8. Who receives the non-profit share?**  
-A portion of net platform fee revenue (after real operating supplies) is donated to an approved non-profit — the school can help select or endorse the beneficiary organisation.
-
-**9. What happens when the founder graduates?**  
-The entire system uses standard cloud infrastructure (Next.js, Supabase, Cloudflare, GitHub) and role-based permissions, so ownership can be cleanly handed over to a faculty advisor or next year's appointed student team.
+Permission to run a **30-day pilot** at CS Academy open to **Grade 6 onwards, teachers, and school members**, operating out of the thrift store during **breaks only** with **appointed in-charges**, and sharing the launch flyer on noticeboards and class groups.
